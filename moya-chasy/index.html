@@ -106,7 +106,13 @@
   const WEEK = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
   const C = { forest: '#2f443f', ink: '#26302c', gold: '#b48a4e' };
 
-  const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  // картинка с повтором: временный сбой сети или CDN не должен оставлять страницу пустой
+  const load = (src, tries = 4) => new Promise((ok, no) => {
+    const attempt = n => { const i = new Image(); i.onload = () => ok(i);
+      i.onerror = () => n > 1 ? setTimeout(() => attempt(n - 1), 800) : no(new Error(src));
+      i.src = n === tries ? src : `${src}?r=${Date.now()}`; };
+    attempt(tries);
+  });
   const store = {
     get(k) { try { return localStorage.getItem('moya-chasy-' + k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem('moya-chasy-' + k, v); } catch (e) {} },

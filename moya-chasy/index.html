@@ -104,7 +104,7 @@
   const ROWS = [['r1', 'Парикмахерский зал'], ['r2', 'Маникюр / Педикюр'], ['r3', 'Косметология / Массаж'], ['r4', 'Брови / Макияж']];
   const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
   const WEEK = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
-  const C = { forest: '#2f443f', ink: '#26302c', gold: '#b48a4e' };
+  const C = { forest: '#2f443f', ink: '#26302c', gold: '#b48a4e', red: '#b3262c', black: '#000' };
 
   // картинка с повтором: временный сбой сети или CDN не должен оставлять страницу пустой
   const load = (src, tries = 4) => new Promise((ok, no) => {
@@ -216,21 +216,29 @@
     // заголовок и дата
     ctx.textAlign = 'center'; ctx.fillStyle = C.forest;
     ctx.font = '400 172px "Great Vibes"'; ctx.fillText('Свободные часы', W / 2, 395);
-    ctx.fillStyle = C.ink; ctx.font = '400 38px Montserrat';
-    spaced(`${I.d} ${MONTHS[I.m]}`.toUpperCase(), W / 2, 507, 6.1, 'center');
+    ctx.fillStyle = C.red; ctx.font = '500 40px Montserrat';
+    spaced(`${I.d} ${MONTHS[I.m]}`.toUpperCase(), W / 2, 507, 6.4, 'center');
     ctx.fillStyle = 'rgba(38,48,44,.35)'; ctx.fillRect(120, 548, 840, 1);
 
-    // список
+    // список: крупный чёрный шрифт; если строка не влезает — кегль этой строки уменьшается
+    const L = 60, R = 1020, GAP = 14, MIN_DOTS = 36, BASE = 44;
     ROWS.forEach(([id, name], i) => {
-      const y = 634 + i * 84, times = formatTimes($(id).value, true);
-      ctx.fillStyle = C.ink; ctx.textAlign = 'left';
-      ctx.font = '600 35px Inter'; ctx.fillText(name, 84, y);
-      const nameEnd = 84 + ctx.measureText(name).width + 14;
-      ctx.font = '500 35px Inter'; ctx.textAlign = 'right';
-      let timeStart = 996;
-      if (times) { ctx.fillText(times, 996, y); timeStart = 996 - ctx.measureText(times).width - 14; }
-      ctx.fillStyle = 'rgba(38,48,44,.55)';
-      for (let x = nameEnd + 1.5; x < timeStart; x += 7) { ctx.beginPath(); ctx.arc(x, y - 8, 1.6, 0, Math.PI * 2); ctx.fill(); }
+      const y = 650 + i * 96, times = formatTimes($(id).value, true);
+      let size = BASE;
+      for (; size > 30; size--) {
+        ctx.font = `600 ${size}px Inter`; const nw = ctx.measureText(name).width;
+        ctx.font = `500 ${size}px Inter`; const tw = times ? ctx.measureText(times).width + GAP : 0;
+        if (nw + GAP + MIN_DOTS + tw <= R - L) break;
+      }
+      ctx.fillStyle = C.black; ctx.textAlign = 'left';
+      ctx.font = `600 ${size}px Inter`; ctx.fillText(name, L, y);
+      const nameEnd = L + ctx.measureText(name).width + GAP;
+      ctx.font = `500 ${size}px Inter`; ctx.textAlign = 'right';
+      let timeStart = R;
+      if (times) { ctx.fillText(times, R, y); timeStart = R - ctx.measureText(times).width - GAP; }
+      ctx.fillStyle = 'rgba(0,0,0,.6)';
+      const dy = Math.round(size * 0.23);
+      for (let x = nameEnd + 2; x < timeStart; x += 8) { ctx.beginPath(); ctx.arc(x, y - dy, 1.9, 0, Math.PI * 2); ctx.fill(); }
     });
 
     // логотип
@@ -333,8 +341,8 @@
 
   Promise.all([
     load('assets/background.jpg'), load('assets/logo.png'), ...[0, 1, 2, 3, 4, 5].map(i => load(`assets/tree_${i}.png`)),
-    document.fonts.load('172px "Great Vibes"', 'Свободные часы'), document.fonts.load('600 35px Inter', 'Брови'),
-    document.fonts.load('500 35px Inter', '12:00'), document.fonts.load('400 38px Montserrat', 'ДЕКАБРЯ'),
+    document.fonts.load('172px "Great Vibes"', 'Свободные часы'), document.fonts.load('600 44px Inter', 'Брови'),
+    document.fonts.load('500 44px Inter', '12:00'), document.fonts.load('500 40px Montserrat', 'ДЕКАБРЯ'),
     document.fonts.load('500 41px Montserrat', '29'),
   ]).then(([bg, logo, ...rest]) => {
     A = { bg, logo, tree: rest.slice(0, 6) };

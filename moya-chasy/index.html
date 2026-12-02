@@ -340,7 +340,7 @@
   }
 
   Promise.all([
-    load('assets/background.jpg'), load('assets/logo.png'), ...[0, 1, 2, 3, 4, 5].map(i => load(`assets/tree_${i}.png`)),
+    load('assets/background.jpg?v=2'), load('assets/logo.png'), ...[0, 1, 2, 3, 4, 5].map(i => load(`assets/tree_${i}.png`)),
     document.fonts.load('172px "Great Vibes"', 'Свободные часы'), document.fonts.load('600 44px Inter', 'Брови'),
     document.fonts.load('500 44px Inter', '12:00'), document.fonts.load('500 40px Montserrat', 'ДЕКАБРЯ'),
     document.fonts.load('500 41px Montserrat', '29'),

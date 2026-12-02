@@ -257,15 +257,14 @@
     const chunks = [];
     rec.ondataavailable = e => e.data.size && chunks.push(e.data);
     const t0 = performance.now(), LEN = 6000;
-    let raf;
-    const tick = now => {
-      const t = now - t0;
+    // таймер, а не requestAnimationFrame: браузер может притормаживать анимацию, а запись должна идти
+    const iv = setInterval(() => {
+      const t = performance.now() - t0;
       draw(Math.floor(t / 333) % 6);
       status(`Записываю видео… ${Math.max(0, Math.ceil((LEN - t) / 1000))} с`);
-      if (t < LEN) raf = requestAnimationFrame(tick); else rec.stop();
-    };
+      if (t >= LEN) { clearInterval(iv); rec.stop(); }
+    }, 33);
     rec.onstop = async () => {
-      cancelAnimationFrame(raf);
       const mime = (rec.mimeType || type || 'video/webm').split(';')[0];
       const ext = mime.includes('mp4') ? 'mp4' : 'webm';
       const r = await deliver(new Blob(chunks, { type: mime }), fname(ext));
@@ -276,7 +275,6 @@
       startPreview();
     };
     rec.start(250);
-    raf = requestAnimationFrame(tick);
   });
 
   // ---------- запуск ----------

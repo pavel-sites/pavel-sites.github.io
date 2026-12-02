@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Свободные часы — студия «Моя»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #2f443f; --sage: #768f7c; --gold: #d4b07e; --gold-deep: #b48a4e;
+    --mist: #e7ebe6; --paper: #fbfcfa; --ink: #26302c; --muted: #5f6b65; --line: #cfd6cf;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--mist); color: var(--ink); font: 400 16px/1.5 'Montserrat', system-ui, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 16px 48px; display: grid; gap: 28px; }
+  header { order: 1; } form { order: 2; } .preview { order: 3; } .save { order: 4; }
+  .save { display: grid; gap: 10px; max-width: 520px; width: 100%; justify-self: center; }
+  @media (min-width: 900px) {
+    .wrap { grid-template-columns: 380px 1fr; align-items: start; column-gap: 56px; row-gap: 28px; padding-top: 48px; }
+    .preview { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: 32px; }
+    header, form, .save { grid-column: 2; justify-self: start; }
+  }
+
+  header h1 { margin: 0; font: 400 64px/1 'Great Vibes', cursive; color: var(--forest); }
+  header p { margin: 10px 0 0; color: var(--muted); max-width: 46ch; }
+
+  .preview figure { margin: 0 auto; width: min(100%, 360px); }
+  .phone { border-radius: 30px; overflow: hidden; background: #d9dde3; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 24px 60px -24px rgba(47,68,63,.45); outline: 1px solid rgba(47,68,63,.12); }
+  canvas { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; }
+  figcaption { margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted); }
+
+  form { display: grid; gap: 22px; max-width: 520px; }
+  .field { display: grid; gap: 6px; }
+  label { font-weight: 600; font-size: 15px; color: var(--forest); }
+  input { font: 500 17px/1.3 'Montserrat', sans-serif; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; width: 100%; }
+  input:focus { outline: none; border-color: var(--forest); box-shadow: 0 0 0 3px rgba(212,176,126,.55); }
+  input::placeholder { color: #a3aca6; }
+  .note { font-size: 14px; color: var(--muted); }
+  .note b { color: var(--forest); font-weight: 600; }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 14px; }
+  legend { padding: 0; margin-bottom: 4px; font-size: 14px; color: var(--muted); }
+
+  .actions { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+  button { font: 600 16px/1 'Montserrat', sans-serif; border-radius: 999px; padding: 16px 18px; cursor: pointer; border: 1.5px solid var(--forest); }
+  button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .primary { background: var(--forest); color: #fff; }
+  .primary:hover { background: #24352f; }
+  .secondary { background: transparent; color: var(--forest); }
+  .secondary:hover { background: rgba(47,68,63,.06); }
+  button:disabled { opacity: .55; cursor: progress; }
+  .status { min-height: 1.5em; font-size: 14px; color: var(--forest); }
+  @media (max-width: 380px) { .actions { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Свободные часы</h1>
+    <p>Выберите дату и впишите свободное время — история для «Моя» соберётся сама. Скачайте картинку или видео с мигающей ёлочкой и выложите в истории.</p>
+  </header>
+
+  <section class="preview" aria-label="Предпросмотр истории">
+    <figure>
+      <div class="phone"><canvas id="story" width="1080" height="1920"></canvas></div>
+      <figcaption>Так история будет выглядеть в Instagram, ВК и Telegram</figcaption>
+    </figure>
+  </section>
+
+  <form id="form" autocomplete="off">
+    <div class="field">
+      <label for="date">Дата</label>
+      <input type="date" id="date" required>
+      <div class="note" id="dateNote"></div>
+    </div>
+
+    <fieldset>
+      <legend>Время пишите через пробел, например 12:00 15:00. Пустое поле — строка останется без времени.</legend>
+      <div class="field"><label for="r1">Парикмахерский зал</label><input id="r1" inputmode="numeric" placeholder="12:00 15:00 17:00"></div>
+      <div class="field"><label for="r2">Маникюр / педикюр</label><input id="r2" inputmode="numeric" placeholder="13:00 16:00"></div>
+      <div class="field"><label for="r3">Косметология / массаж</label><input id="r3" inputmode="numeric" placeholder="13:00 18:00"></div>
+      <div class="field"><label for="r4">Брови / макияж</label><input id="r4" inputmode="numeric" placeholder="14:00 17:00"></div>
+    </fieldset>
+
+  </form>
+
+  <section class="save" aria-label="Сохранить историю">
+    <div class="actions">
+      <button type="button" class="primary" id="saveImg">Скачать картинку</button>
+      <button type="button" class="secondary" id="saveVid">Скачать видео</button>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const W = 1080, H = 1920;
+  const cv = document.getElementById('story'), ctx = cv.getContext('2d');
+  const $ = id => document.getElementById(id);
+  const ROWS = [['r1', 'Парикмахерский зал'], ['r2', 'Маникюр / Педикюр'], ['r3', 'Косметология / Массаж'], ['r4', 'Брови / Макияж']];
+  const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  const WEEK = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+  const C = { forest: '#2f443f', ink: '#26302c', gold: '#b48a4e' };
+
+  const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  const store = {
+    get(k) { try { return localStorage.getItem('moya-chasy-' + k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem('moya-chasy-' + k, v); } catch (e) {} },
+  };
+
+  // ---------- дата и отсчёт ----------
+  const pad = n => String(n).padStart(2, '0');
+  const today = new Date();
+  $('date').value = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+  for (const [id] of ROWS) { const v = store.get(id); if (v !== null) $(id).value = v; }
+
+  function info() {
+    const [y, m, d] = $('date').value.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    const days = Math.round((new Date(y, 11, 31) - dt) / 864e5);   // 2 декабря → 29
+    return { d, m: m - 1, y, dt, days, wd: WEEK[dt.getDay()] };
+  }
+  function countdown(n) {
+    if (n <= 0) return { top: 'С наступающим', pre: '', num: '', post: 'Новым годом!' };
+    const m10 = n % 10, m100 = n % 100;
+    const one = m10 === 1 && m100 !== 11, few = m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14);
+    return { top: 'До Нового года', pre: one ? 'остался ' : 'осталось ', num: String(n), post: one ? ' день' : few ? ' дня' : ' дней' };
+  }
+
+  // ---------- рисование ----------
+  function spaced(text, x, y, spacing, align) {      // текст с разрядкой (letter-spacing)
+    const chars = [...text];
+    const widths = chars.map(c => ctx.measureText(c).width);
+    const total = widths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
+    let cx = align === 'center' ? x - total / 2 : x;
+    ctx.textAlign = 'left';
+    chars.forEach((c, i) => { ctx.fillText(c, cx, y); cx += widths[i] + spacing; });
+    return total;
+  }
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  let A = null;   // картинки
+  function draw(frame) {
+    const I = info();
+    ctx.clearRect(0, 0, W, H);
+    // фон (cover)
+    const bg = A.bg, s = Math.max(W / bg.width, H / bg.height), bw = bg.width * s, bh = bg.height * s;
+    ctx.drawImage(bg, (W - bw) / 2, (H - bh) / 2, bw, bh);
+    const veil = ctx.createLinearGradient(0, 0, 0, 1000);
+    veil.addColorStop(0, 'rgba(240,242,246,.42)'); veil.addColorStop(.7, 'rgba(240,242,246,.28)'); veil.addColorStop(1, 'rgba(240,242,246,0)');
+    ctx.fillStyle = veil; ctx.fillRect(0, 0, W, 1000);
+
+    // бейдж с ёлочкой
+    const cd = countdown(I.days);
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = '400 22px Montserrat';
+    const l1w = (() => { const ch = [...cd.top.toUpperCase()]; return ch.reduce((a, c) => a + ctx.measureText(c).width, 0) + 3.1 * (ch.length - 1); })();
+    ctx.font = '400 35px Montserrat'; const preW = ctx.measureText(cd.pre).width, postW = ctx.measureText(cd.post).width;
+    ctx.font = '500 41px Montserrat'; const numW = ctx.measureText(cd.num).width;
+    const textW = Math.max(l1w, preW + numW + postW);
+    const bx = 52, by = 88, bwid = 20 + 84 + 18 + textW + 32, bhgt = 136;
+    roundRect(bx, by, bwid, bhgt, bhgt / 2);
+    ctx.fillStyle = 'rgba(255,255,255,.62)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(47,68,63,.16)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.drawImage(A.tree[frame % 6], bx + 20 - 8, by + 16 - 8, 100, 120);
+    const tx = bx + 20 + 84 + 18;
+    ctx.fillStyle = C.forest;
+    ctx.font = '400 22px Montserrat'; spaced(cd.top.toUpperCase(), tx, by + 57, 3.1, 'left');
+    let x2 = tx; const y2 = by + 104;
+    ctx.font = '400 35px Montserrat'; ctx.fillText(cd.pre, x2, y2); x2 += preW;
+    ctx.font = '500 41px Montserrat'; ctx.fillStyle = C.gold; ctx.fillText(cd.num, x2, y2); x2 += numW;
+    ctx.font = '400 35px Montserrat'; ctx.fillStyle = C.forest; ctx.fillText(cd.post, x2, y2);
+
+    // заголовок и дата
+    ctx.textAlign = 'center'; ctx.fillStyle = C.forest;
+    ctx.font = '400 172px "Great Vibes"'; ctx.fillText('Свободные часы', W / 2, 395);
+    ctx.fillStyle = C.ink; ctx.font = '400 38px Montserrat';
+    spaced(`${I.d} ${MONTHS[I.m]}`.toUpperCase(), W / 2, 507, 6.1, 'center');
+    ctx.fillStyle = 'rgba(38,48,44,.35)'; ctx.fillRect(120, 548, 840, 1);
+
+    // список
+    ROWS.forEach(([id, name], i) => {
+      const y = 634 + i * 84, times = $(id).value.trim().replace(/\s+/g, ' ').replace(/(\d)\.(\d\d)/g, '$1:$2');
+      ctx.fillStyle = C.ink; ctx.textAlign = 'left';
+      ctx.font = '600 35px Inter'; ctx.fillText(name, 84, y);
+      const nameEnd = 84 + ctx.measureText(name).width + 14;
+      ctx.font = '500 35px Inter'; ctx.textAlign = 'right';
+      let timeStart = 996;
+      if (times) { ctx.fillText(times, 996, y); timeStart = 996 - ctx.measureText(times).width - 14; }
+      ctx.fillStyle = 'rgba(38,48,44,.55)';
+      for (let x = nameEnd + 1.5; x < timeStart; x += 7) { ctx.beginPath(); ctx.arc(x, y - 8, 1.6, 0, Math.PI * 2); ctx.fill(); }
+    });
+
+    // логотип
+    const lw = 330, lh = A.logo.height * lw / A.logo.width;
+    ctx.drawImage(A.logo, (W - lw) / 2, H - 70 - lh, lw, lh);
+
+    $('dateNote').innerHTML = `${I.wd[0].toUpperCase() + I.wd.slice(1)} · в истории: <b>${cd.top[0].toLowerCase() + cd.top.slice(1)} ${(cd.pre + cd.num + cd.post).trim()}</b>`;
+  }
+
+  // ---------- анимация предпросмотра ----------
+  let frame = 0, timer = null;
+  function startPreview() {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    draw(0);
+    if (!still) timer = setInterval(() => { frame = (frame + 1) % 6; draw(frame); }, 333);
+  }
+
+  // ---------- сохранение ----------
+  const fname = ext => { const I = info(); return `svobodnye-chasy-${pad(I.d)}-${pad(I.m + 1)}.${ext}`; };
+  const status = t => { $('status').textContent = t; };
+  async function deliver(blob, name) {
+    const file = new File([blob], name, { type: blob.type });
+    const touch = matchMedia('(pointer: coarse)').matches;
+    if (touch && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'cancel'; }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    return 'downloaded';
+  }
+
+  $('saveImg').addEventListener('click', () => {
+    draw(0);
+    cv.toBlob(async b => {
+      const r = await deliver(b, fname('jpg'));
+      status(r === 'cancel' ? '' : r === 'shared' ? 'Картинка готова — сохраните её в «Фото».' : 'Картинка скачана.');
+    }, 'image/jpeg', 0.93);
+  });
+
+  function pickType() {
+    if (!window.MediaRecorder) return null;
+    for (const t of ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'])
+      if (MediaRecorder.isTypeSupported(t)) return t;
+    return '';
+  }
+  $('saveVid').addEventListener('click', () => {
+    const type = pickType();
+    if (type === null || !cv.captureStream) { status('Этот браузер не умеет записывать видео. Откройте страницу в Chrome или Safari на iPhone.'); return; }
+    const btns = [$('saveImg'), $('saveVid')]; btns.forEach(b => b.disabled = true);
+    clearInterval(timer);
+    const stream = cv.captureStream(30);
+    const rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: 6e6 } : undefined);
+    const chunks = [];
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const t0 = performance.now(), LEN = 6000;
+    let raf;
+    const tick = now => {
+      const t = now - t0;
+      draw(Math.floor(t / 333) % 6);
+      status(`Записываю видео… ${Math.max(0, Math.ceil((LEN - t) / 1000))} с`);
+      if (t < LEN) raf = requestAnimationFrame(tick); else rec.stop();
+    };
+    rec.onstop = async () => {
+      cancelAnimationFrame(raf);
+      const mime = (rec.mimeType || type || 'video/webm').split(';')[0];
+      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+      const r = await deliver(new Blob(chunks, { type: mime }), fname(ext));
+      status(r === 'cancel' ? '' : ext === 'webm'
+        ? 'Видео сохранено в формате WebM — Instagram может его не принять. Для MP4 откройте страницу в Safari на iPhone или в новом Chrome.'
+        : r === 'shared' ? 'Видео готово — сохраните его в «Фото».' : 'Видео скачано.');
+      btns.forEach(b => b.disabled = false);
+      startPreview();
+    };
+    rec.start(250);
+    raf = requestAnimationFrame(tick);
+  });
+
+  // ---------- запуск ----------
+  const redraw = () => { draw(frame); for (const [id] of ROWS) store.set(id, $(id).value); };
+  ['date', 'r1', 'r2', 'r3', 'r4'].forEach(id => $(id).addEventListener('input', redraw));
+
+  Promise.all([
+    load('assets/background.jpg'), load('assets/logo.png'), ...[0, 1, 2, 3, 4, 5].map(i => load(`assets/tree_${i}.png`)),
+    document.fonts.load('172px "Great Vibes"', 'Свободные часы'), document.fonts.load('600 35px Inter', 'Брови'),
+    document.fonts.load('500 35px Inter', '12:00'), document.fonts.load('400 38px Montserrat', 'ДЕКАБРЯ'),
+    document.fonts.load('500 41px Montserrat', '29'),
+  ]).then(([bg, logo, ...rest]) => {
+    A = { bg, logo, tree: rest.slice(0, 6) };
+    startPreview();
+  }).catch(() => status('Не загрузились картинки или шрифты. Проверьте интернет и обновите страницу.'));
+})();
+</script>
+</body>
+</html>

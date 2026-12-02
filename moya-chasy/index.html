@@ -78,7 +78,7 @@
     </div>
 
     <fieldset>
-      <legend>Время пишите через пробел, например 12:00 15:00. Пустое поле — строка останется без времени.</legend>
+      <legend>Вводите только цифры: 1200 1500 станет 12:00 15:00 — двоеточия и пробелы появятся сами. Пустое поле — строка останется без времени.</legend>
       <div class="field"><label for="r1">Парикмахерский зал</label><input id="r1" inputmode="numeric" placeholder="12:00 15:00 17:00"></div>
       <div class="field"><label for="r2">Маникюр / педикюр</label><input id="r2" inputmode="numeric" placeholder="13:00 16:00"></div>
       <div class="field"><label for="r3">Косметология / массаж</label><input id="r3" inputmode="numeric" placeholder="13:00 18:00"></div>
@@ -117,6 +117,35 @@
     get(k) { try { return localStorage.getItem('moya-chasy-' + k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem('moya-chasy-' + k, v); } catch (e) {} },
   };
+
+  // ---------- время: 1200 → 12:00, 930 → 9:30, 12001500 → 12:00 15:00 ----------
+  // final=true — окончательный вид (12 → 12:00, 12:3 → 12:30), false — пока человек печатает
+  function formatTimes(raw, final) {
+    const out = [];
+    for (const tok of String(raw).split(/[\s,;/]+/)) {
+      let rest = tok;
+      while (rest) {
+        const sep = rest.match(/^(\d{1,2})[:.](\d{0,2})(.*)$/);        // время с двоеточием или точкой
+        if (sep) {
+          out.push(sep[1] + ':' + (final ? (sep[2] + '00').slice(0, 2) : sep[2]));
+          rest = sep[3].replace(/^[:.]+/, '');
+          continue;
+        }
+        const run = rest.match(/^\d+/);
+        if (!run) { rest = rest.slice(1); continue; }
+        const d = run[0], hl = +d[0] > 2 ? 1 : 2;                     // 9… — час из одной цифры
+        if (d.length > hl) {
+          const mm = d.slice(hl, hl + 2);
+          out.push(d.slice(0, hl) + ':' + (final ? (mm + '00').slice(0, 2) : mm));
+          rest = d.slice(hl + 2) + rest.slice(d.length);
+        } else {
+          out.push(final ? d + ':00' : d);
+          rest = rest.slice(d.length);
+        }
+      }
+    }
+    return out.join(' ');
+  }
 
   // ---------- дата и отсчёт ----------
   const pad = n => String(n).padStart(2, '0');
@@ -193,7 +222,7 @@
 
     // список
     ROWS.forEach(([id, name], i) => {
-      const y = 634 + i * 84, times = $(id).value.trim().replace(/\s+/g, ' ').replace(/(\d)\.(\d\d)/g, '$1:$2');
+      const y = 634 + i * 84, times = formatTimes($(id).value, true);
       ctx.fillStyle = C.ink; ctx.textAlign = 'left';
       ctx.font = '600 35px Inter'; ctx.fillText(name, 84, y);
       const nameEnd = 84 + ctx.measureText(name).width + 14;
@@ -279,7 +308,28 @@
 
   // ---------- запуск ----------
   const redraw = () => { draw(frame); for (const [id] of ROWS) store.set(id, $(id).value); };
-  ['date', 'r1', 'r2', 'r3', 'r4'].forEach(id => $(id).addEventListener('input', redraw));
+  $('date').addEventListener('input', redraw);
+  for (const [id] of ROWS) {
+    const el = $(id);
+    el.addEventListener('input', e => {
+      // при стирании не переформатируем — иначе нельзя удалить двоеточие
+      if (!(e.inputType || '').startsWith('delete')) {
+        const caret = el.selectionStart ?? el.value.length;
+        const digitsBefore = el.value.slice(0, caret).replace(/\D/g, '').length;
+        const atEnd = caret >= el.value.length;
+        const v = formatTimes(el.value, false);
+        if (v !== el.value) {
+          el.value = v;
+          let pos = v.length;
+          if (!atEnd) { let n = 0; pos = 0; while (pos < v.length && n < digitsBefore) { if (/\d/.test(v[pos])) n++; pos++; } }
+          try { el.setSelectionRange(pos, pos); } catch (err) {}
+        }
+      }
+      redraw();
+    });
+    el.addEventListener('blur', () => { const v = formatTimes(el.value, true); if (v !== el.value) { el.value = v; redraw(); } });
+    el.value = formatTimes(el.value, true);
+  }
 
   Promise.all([
     load('assets/background.jpg'), load('assets/logo.png'), ...[0, 1, 2, 3, 4, 5].map(i => load(`assets/tree_${i}.png`)),

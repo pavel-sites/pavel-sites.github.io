@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Сторис с сертификатом — студия «Моя»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #2f443f; --sage: #768f7c; --gold: #d4b07e; --gold-deep: #b48a4e;
+    --mist: #e7ebe6; --paper: #fbfcfa; --ink: #26302c; --muted: #5f6b65; --line: #cfd6cf;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--mist); color: var(--ink); font: 400 16px/1.5 'Montserrat', system-ui, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 16px 48px; display: grid; gap: 28px; }
+  header { order: 1; } form { order: 2; } .preview { order: 3; } .save { order: 4; }
+  .save { display: grid; gap: 10px; max-width: 520px; width: 100%; justify-self: center; }
+  @media (min-width: 900px) {
+    .wrap { grid-template-columns: 380px 1fr; align-items: start; column-gap: 56px; row-gap: 28px; padding-top: 48px; }
+    .preview { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: 32px; }
+    header, form, .save { grid-column: 2; justify-self: start; }
+  }
+
+  header h1 { margin: 0; font: 400 60px/1.05 'Great Vibes', cursive; color: var(--forest); }
+  header p { margin: 10px 0 0; color: var(--muted); max-width: 46ch; }
+
+  .preview figure { margin: 0 auto; width: min(100%, 360px); }
+  .phone { border-radius: 30px; overflow: hidden; background: #d9dde3; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 24px 60px -24px rgba(47,68,63,.45); outline: 1px solid rgba(47,68,63,.12); }
+  canvas { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; }
+  figcaption { margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted); }
+
+  form { display: grid; gap: 22px; max-width: 520px; }
+  .field { display: grid; gap: 6px; }
+  label { font-weight: 600; font-size: 15px; color: var(--forest); }
+  input { font: 500 17px/1.3 'Montserrat', sans-serif; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; width: 100%; }
+  input:focus { outline: none; border-color: var(--forest); box-shadow: 0 0 0 3px rgba(212,176,126,.55); }
+  .note { font-size: 14px; color: var(--muted); }
+  .note b { color: var(--forest); font-weight: 600; }
+
+  .actions { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+  button { font: 600 16px/1 'Montserrat', sans-serif; border-radius: 999px; padding: 16px 18px; cursor: pointer; border: 1.5px solid var(--forest); }
+  button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .primary { background: var(--forest); color: #fff; }
+  .primary:hover { background: #24352f; }
+  .secondary { background: transparent; color: var(--forest); }
+  .secondary:hover { background: rgba(47,68,63,.06); }
+  button:disabled { opacity: .55; cursor: progress; }
+  .status { min-height: 1.5em; font-size: 14px; color: var(--forest); }
+  @media (max-width: 380px) { .actions { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Сторис с сертификатом</h1>
+    <p>Число дней до Нового года меняется само. Откройте страницу в день публикации, скачайте картинку или видео с мигающей ёлочкой и выложите в истории.</p>
+  </header>
+
+  <section class="preview" aria-label="Предпросмотр истории">
+    <figure>
+      <div class="phone"><canvas id="story" width="1080" height="1920"></canvas></div>
+      <figcaption>Так история будет выглядеть в Instagram, ВК и Telegram</figcaption>
+    </figure>
+  </section>
+
+  <form id="form" autocomplete="off">
+    <div class="field">
+      <label for="date">Дата публикации</label>
+      <input type="date" id="date" required>
+      <div class="note" id="dateNote"></div>
+    </div>
+  </form>
+
+  <section class="save" aria-label="Сохранить историю">
+    <div class="actions">
+      <button type="button" class="primary" id="saveImg">Скачать картинку</button>
+      <button type="button" class="secondary" id="saveVid">Скачать видео</button>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const W = 1080, H = 1920;
+  const cv = document.getElementById('story'), ctx = cv.getContext('2d');
+  const $ = id => document.getElementById(id);
+  const WEEK = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+  const C = { forest: '#2f443f', gold: '#b48a4e' };
+
+  // картинка с повтором: временный сбой сети или CDN не должен оставлять страницу пустой
+  const load = (src, tries = 4) => new Promise((ok, no) => {
+    const attempt = n => { const i = new Image(); i.onload = () => ok(i);
+      i.onerror = () => n > 1 ? setTimeout(() => attempt(n - 1), 800) : no(new Error(src));
+      i.src = n === tries ? src : `${src}${src.includes('?') ? '&' : '?'}r=${Date.now()}`; };
+    attempt(tries);
+  });
+
+  // ---------- дата и отсчёт ----------
+  const pad = n => String(n).padStart(2, '0');
+  const today = new Date();
+  $('date').value = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+
+  function info() {
+    const [y, m, d] = $('date').value.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    const days = Math.round((new Date(y, 11, 31) - dt) / 864e5);   // 3 декабря → 28
+    return { d, m: m - 1, dt, days, wd: WEEK[dt.getDay()] };
+  }
+  function countdown(n) {
+    if (n <= 0) return { top: 'С наступающим', pre: '', num: '', post: 'Новым годом!' };
+    const m10 = n % 10, m100 = n % 100;
+    const one = m10 === 1 && m100 !== 11, few = m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14);
+    return { top: 'До Нового года', pre: one ? 'остался ' : 'осталось ', num: String(n), post: one ? ' день' : few ? ' дня' : ' дней' };
+  }
+
+  // ---------- рисование ----------
+  // текст с разрядкой: как CSS letter-spacing, отступ стоит и после последней буквы
+  const hasLS = 'letterSpacing' in ctx;
+  function spacedWidth(text, sp) {
+    if (hasLS) { ctx.letterSpacing = sp + 'px'; const w = ctx.measureText(text).width; ctx.letterSpacing = '0px'; return w; }
+    return [...text].reduce((a, c) => a + ctx.measureText(c).width + sp, 0);
+  }
+  function spacedText(text, x, y, sp) {
+    if (hasLS) { ctx.letterSpacing = sp + 'px'; ctx.fillText(text, x, y); ctx.letterSpacing = '0px'; return; }
+    for (const c of text) { ctx.fillText(c, x, y); x += ctx.measureText(c).width + sp; }
+  }
+  function pill(x, y, w, h) {
+    const r = h / 2;
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.arc(x + w - r, y + r, r, -Math.PI / 2, Math.PI / 2);
+    ctx.lineTo(x + r, y + h); ctx.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5); ctx.closePath();
+  }
+
+  let A = null;   // картинки
+  function draw(frame) {
+    const I = info(), cd = countdown(I.days);
+    ctx.drawImage(A.bg, 0, 0, W, H);
+
+    // бейдж: размеры как в макете (левый край 52, верх 228, высота 113)
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    const top = cd.top.toUpperCase();
+    ctx.font = '400 20px Montserrat'; const l1w = spacedWidth(top, 2.8);
+    ctx.font = '400 31px Montserrat'; const preW = ctx.measureText(cd.pre).width, postW = ctx.measureText(cd.post).width;
+    ctx.font = '600 37px Montserrat'; const numW = ctx.measureText(cd.num).width;
+    const bx = 52, by = 228, bh = 113, bw = 128 + Math.max(l1w, preW + numW + postW);
+    ctx.save(); pill(bx, by, bw, bh); ctx.clip();
+    ctx.drawImage(A.fill, 0, by);                      // размытый фон под бейджем с белой дымкой
+    ctx.restore();
+    pill(bx + .5, by + .5, bw - 1, bh - 1);
+    ctx.strokeStyle = 'rgba(47,68,63,.15)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.drawImage(A.tree[frame % 6], 65, 239, 76, 91);
+
+    const tx = 153;
+    ctx.fillStyle = C.forest;
+    ctx.font = '400 20px Montserrat'; spacedText(top, tx, 268.4, 2.8);
+    let x = tx; const y = 309.4;
+    ctx.font = '400 31px Montserrat'; ctx.fillText(cd.pre, x, y); x += preW;
+    ctx.font = '600 37px Montserrat'; ctx.fillStyle = C.gold; ctx.fillText(cd.num, x, y); x += numW;
+    ctx.font = '400 31px Montserrat'; ctx.fillStyle = C.forest; ctx.fillText(cd.post, x, y);
+
+    $('dateNote').innerHTML = `${I.wd[0].toUpperCase() + I.wd.slice(1)} · в истории: <b>${cd.top[0].toLowerCase() + cd.top.slice(1)} ${(cd.pre + cd.num + cd.post).trim()}</b>`;
+  }
+
+  // ---------- анимация предпросмотра ----------
+  let frame = 0, timer = null;
+  function startPreview() {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    draw(0);
+    if (!still) timer = setInterval(() => { frame = (frame + 1) % 6; draw(frame); }, 333);
+  }
+
+  // ---------- сохранение ----------
+  const fname = ext => { const I = info(); return `sertifikat-istoriya-${pad(I.d)}-${pad(I.m + 1)}.${ext}`; };
+  const status = t => { $('status').textContent = t; };
+  async function deliver(blob, name) {
+    const file = new File([blob], name, { type: blob.type });
+    const touch = matchMedia('(pointer: coarse)').matches;
+    if (touch && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'cancel'; }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    return 'downloaded';
+  }
+
+  $('saveImg').addEventListener('click', () => {
+    draw(0);
+    cv.toBlob(async b => {
+      const r = await deliver(b, fname('jpg'));
+      status(r === 'cancel' ? '' : r === 'shared' ? 'Картинка готова — сохраните её в «Фото».' : 'Картинка скачана.');
+    }, 'image/jpeg', 0.93);
+  });
+
+  function pickType() {
+    if (!window.MediaRecorder) return null;
+    for (const t of ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'])
+      if (MediaRecorder.isTypeSupported(t)) return t;
+    return '';
+  }
+  $('saveVid').addEventListener('click', () => {
+    const type = pickType();
+    if (type === null || !cv.captureStream) { status('Этот браузер не умеет записывать видео. Откройте страницу в Chrome или Safari на iPhone.'); return; }
+    const btns = [$('saveImg'), $('saveVid')]; btns.forEach(b => b.disabled = true);
+    clearInterval(timer);
+    const stream = cv.captureStream(30);
+    const rec = new MediaRecorder(stream, type ? { mimeType: type, videoBitsPerSecond: 6e6 } : undefined);
+    const chunks = [];
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const t0 = performance.now(), LEN = 6000;
+    // таймер, а не requestAnimationFrame: браузер может притормаживать анимацию, а запись должна идти
+    const iv = setInterval(() => {
+      const t = performance.now() - t0;
+      draw(Math.floor(t / 333) % 6);
+      status(`Записываю видео… ${Math.max(0, Math.ceil((LEN - t) / 1000))} с`);
+      if (t >= LEN) { clearInterval(iv); rec.stop(); }
+    }, 33);
+    rec.onstop = async () => {
+      const mime = (rec.mimeType || type || 'video/webm').split(';')[0];
+      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+      const r = await deliver(new Blob(chunks, { type: mime }), fname(ext));
+      status(r === 'cancel' ? '' : ext === 'webm'
+        ? 'Видео сохранено в формате WebM — Instagram может его не принять. Для MP4 откройте страницу в Safari на iPhone или в новом Chrome.'
+        : r === 'shared' ? 'Видео готово — сохраните его в «Фото».' : 'Видео скачано.');
+      btns.forEach(b => b.disabled = false);
+      startPreview();
+    };
+    rec.start(250);
+  });
+
+  // ---------- запуск ----------
+  $('date').addEventListener('input', () => draw(frame));
+
+  Promise.all([
+    load('assets/background.jpg?v=1'), load('assets/badge_fill.png?v=1'), ...[0, 1, 2, 3, 4, 5].map(i => load(`assets/tree_${i}.png`)),
+    document.fonts.load('400 20px Montserrat', 'ДО НОВОГО ГОДА'), document.fonts.load('400 31px Montserrat', 'осталось дней'),
+    document.fonts.load('600 37px Montserrat', '28'),
+  ]).then(([bg, fill, ...rest]) => {
+    A = { bg, fill, tree: rest.slice(0, 6) };
+    startPreview();
+  }).catch(() => status('Не загрузились картинки или шрифты. Проверьте интернет и обновите страницу.'));
+})();
+</script>
+</body>
+</html>

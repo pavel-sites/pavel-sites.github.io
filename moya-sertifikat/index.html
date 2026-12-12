@@ -146,7 +146,7 @@
     ctx.font = '400 20px Montserrat'; const l1w = spacedWidth(top, 2.8);
     ctx.font = '400 31px Montserrat'; const preW = ctx.measureText(cd.pre).width, postW = ctx.measureText(cd.post).width;
     ctx.font = '600 37px Montserrat'; const numW = ctx.measureText(cd.num).width;
-    const bx = 52, by = 228, bh = 113, bw = 128 + Math.max(l1w, preW + numW + postW);
+    const bx = 52, by = 205, bh = 113, bw = 128 + Math.max(l1w, preW + numW + postW);
     ctx.save(); pill(bx, by, bw, bh); ctx.clip();
     ctx.drawImage(A.fill, 0, by);                      // размытый фон под бейджем с белой дымкой
     ctx.restore();

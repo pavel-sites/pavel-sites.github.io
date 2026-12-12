@@ -152,12 +152,12 @@
     ctx.restore();
     pill(bx + .5, by + .5, bw - 1, bh - 1);
     ctx.strokeStyle = 'rgba(47,68,63,.15)'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.drawImage(A.tree[frame % 6], 65, 239, 76, 91);
+    ctx.drawImage(A.tree[frame % 6], 65, 216, 76, 91);
 
     const tx = 153;
     ctx.fillStyle = C.forest;
-    ctx.font = '400 20px Montserrat'; spacedText(top, tx, 268.4, 2.8);
-    let x = tx; const y = 309.4;
+    ctx.font = '400 20px Montserrat'; spacedText(top, tx, 245.4, 2.8);
+    let x = tx; const y = 286.4;
     ctx.font = '400 31px Montserrat'; ctx.fillText(cd.pre, x, y); x += preW;
     ctx.font = '600 37px Montserrat'; ctx.fillStyle = C.gold; ctx.fillText(cd.num, x, y); x += numW;
     ctx.font = '400 31px Montserrat'; ctx.fillStyle = C.forest; ctx.fillText(cd.post, x, y);

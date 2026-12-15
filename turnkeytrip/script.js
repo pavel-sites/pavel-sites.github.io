@@ -299,7 +299,7 @@ form.addEventListener("submit", async (event) => {
     form.reset();
     setTimeout(() => showStatus(sentText));
   } catch {
-    showStatus("Не удалось отправить заявку. Напишите мне в Telegram: @spaspb755", true);
+    showStatus("Не удалось отправить заявку. Напишите мне в Telegram: @PavelSukhanov78", true);
   } finally {
     submitBtn.disabled = false;
   }

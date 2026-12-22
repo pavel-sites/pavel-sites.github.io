@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Целый мир — отдых у моря для семей с особенными детьми, Абхазия, лето 2027</title>
+<meta name="description" content="Центр комплексной поддержки семей и адаптации детей с ментальными нарушениями «Целый мир». Лето 2027: 14 дней у моря в Гудауте, Абхазия — программа для ребёнка, время для родителей, мероприятия для братьев и сестёр.">
+<meta property="og:title" content="Целый мир — 14 дней у моря для всей семьи">
+<meta property="og:description" content="Семейные смены и новая подростковая смена, лето 2027, Абхазия, Гудаута.">
+<meta property="og:image" content="img/mission-1.jpg">
+<link rel="icon" href="img/logo.png" type="image/png">
+<style>
+@font-face{font-family:"DomCasual";src:url("fonts/DomCasual.ttf") format("truetype");font-display:swap}
+:root{
+  --teal:#34728b; --teal-d:#255669; --sun:#f3b03d; --sun-l:#fff4d6; --leaf:#6a8428;
+  --mint:#e1ffe6; --ink:#1f3a46; --mute:#52707d; --white:#fff;
+  --r:26px; --font-h:"DomCasual","Comic Sans MS","Trebuchet MS",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.65;font-size:17px;overflow-x:hidden}
+img,video,svg{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:84px 0;position:relative}
+h1,h2,h3,.hand{font-family:var(--font-h);font-weight:400;line-height:1.15}
+h2{font-size:clamp(32px,5vw,50px);color:var(--teal);margin-bottom:18px}
+h3{font-size:clamp(22px,3vw,28px);color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:#3a2a00;text-decoration:none;font-weight:700;padding:16px 30px;border-radius:99px;border:0;cursor:pointer;font-size:17px;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 20px rgba(243,176,61,.4)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(243,176,61,.5)}
+.btn.teal{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(52,114,139,.35)}
+.btn.line{background:transparent;color:var(--teal);border:2px solid var(--teal);box-shadow:none}
+.btn.line:hover{background:var(--teal);color:#fff}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--sun);flex:none;box-shadow:inset -3px -3px 0 rgba(0,0,0,.08)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e3efe8}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-h);font-size:26px;color:var(--teal)}
+.brand img{width:44px;height:44px}
+.nav ul{display:flex;gap:24px;list-style:none;font-size:15px;font-weight:600}
+.nav ul a{text-decoration:none;color:var(--mute)}.nav ul a:hover{color:var(--teal)}
+.nav .btn{padding:10px 22px;font-size:15px}
+@media(max-width:860px){.nav ul{display:none}}
+@media(max-width:420px){.brand span{display:none}}
+
+/* hero */
+.hero{background:var(--mint);padding:72px 0 120px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,62px);color:var(--teal);margin-bottom:22px}
+.hero h1 mark{background:none;color:inherit;background-image:linear-gradient(transparent 62%,var(--sun) 62%,var(--sun) 90%,transparent 90%);padding:0 4px}
+.hero p{font-size:clamp(18px,2vw,22px);color:var(--ink);max-width:560px;margin-bottom:30px}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap}
+.hero .logo-big{width:min(100%,360px);margin:0 auto;animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(2deg)}}
+.sun{position:absolute;right:-60px;top:-60px;width:260px;opacity:.9}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .logo-big{width:200px;order:-1;margin:0}.hero{padding-top:44px}}
+.waves{position:absolute;left:0;bottom:-1px;width:100%;height:70px;display:block}
+
+/* mission */
+.mission .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.mission .lead{font-family:var(--font-h);font-size:clamp(26px,3.6vw,38px);color:var(--teal);line-height:1.25;margin-bottom:20px}
+.mission p{margin-bottom:16px;color:#2f4e5b}
+.collage{position:relative;aspect-ratio:1/1.05;width:100%}
+.collage figure{position:absolute;border-radius:24px;overflow:hidden;box-shadow:0 16px 36px rgba(31,58,70,.22);border:6px solid #fff}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .c1{left:0;top:0;width:64%;height:68%;transform:rotate(-3deg);z-index:2}
+.collage .c2{right:0;top:20%;width:46%;height:46%;transform:rotate(4deg);z-index:3}
+.collage .c3{left:12%;bottom:0;width:56%;height:44%;transform:rotate(2deg);z-index:4}
+.collage .c2 img{object-position:50% 40%}
+.collage .c3 img{object-position:50% 30%}
+.collage .stroke{position:absolute;z-index:1;pointer-events:none}
+.collage .s1{width:62%;right:-4%;bottom:6%}
+.collage .s2{width:34%;left:-6%;top:-6%}
+.collage .s3{width:30%;right:8%;top:-4%}
+@media(max-width:860px){.mission .wrap{grid-template-columns:1fr;gap:36px}.collage{max-width:460px;margin:0 auto}}
+
+/* for whom */
+.whom{background:var(--mint)}
+.whom .head{text-align:center;max-width:720px;margin:0 auto 40px}
+.whom .head p{color:var(--mute);font-size:19px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.dcard{background:#fff;border-radius:var(--r);padding:26px 20px 24px;text-align:center;box-shadow:0 8px 24px rgba(37,86,105,.1);transition:transform .25s}
+.dcard:hover{transform:translateY(-6px) rotate(-1deg)}
+.dcard .ic{width:92px;height:92px;margin:0 auto 14px;border-radius:50% 46% 52% 48%;display:grid;place-items:center}
+.dcard .ic svg{width:56px;height:56px;fill:none;stroke:var(--teal-d);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dcard:nth-child(3n+1) .ic{background:var(--sun-l)}
+.dcard:nth-child(3n+2) .ic{background:#cdeff2}
+.dcard:nth-child(3n) .ic{background:#e3efc7}
+.dcard b{display:block;font-family:var(--font-h);font-weight:400;font-size:28px;color:var(--teal);line-height:1.1;margin-bottom:6px}
+.dcard span{font-size:15px;color:var(--mute);line-height:1.4;display:block}
+.whom .note{margin:36px auto 24px;text-align:center;font-size:clamp(20px,2.6vw,26px);font-weight:800;color:var(--ink);max-width:760px}
+.whom .cta{text-align:center}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.dcard b{overflow-wrap:anywhere;hyphens:auto}.dcard b.long{font-size:16px;hyphens:none}.dcard{padding:20px 12px}.dcard .ic{width:76px;height:76px}.dcard .ic svg{width:44px;height:44px}.dcard b{font-size:24px}.dcard span{font-size:13.5px}}
+
+/* summer hero */
+.summer{padding:0;color:#fff;min-height:620px;display:flex;align-items:flex-end;overflow:hidden;background:var(--teal-d)}
+.summer video,.summer .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.summer:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,50,64,.25) 0%,rgba(20,50,64,.15) 35%,rgba(20,50,64,.78) 100%)}
+.summer .wrap{position:relative;z-index:2;padding-top:90px;padding-bottom:70px;width:100%}
+.summer .year{font-family:var(--font-h);font-size:clamp(56px,13vw,150px);line-height:.95;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.summer .year i{font-style:normal;color:var(--sun)}
+.summer .sub{font-family:var(--font-h);font-size:clamp(24px,4vw,40px);margin:8px 0 18px}
+.summer .intro{max-width:640px;font-size:19px;margin-bottom:34px;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fact{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.17);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);border-radius:22px;padding:18px 20px}
+.fact svg{width:52px;height:52px;flex:none;fill:none;stroke:var(--sun);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fact b{display:block;font-family:var(--font-h);font-weight:400;font-size:26px;line-height:1.1}
+.fact span{font-size:14.5px;opacity:.92;line-height:1.35;display:block}
+@media(max-width:820px){.facts{grid-template-columns:1fr}.summer{min-height:680px}}
+.where{background:#fff;padding:60px 0 0}
+.where .box{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--sun-l);border-radius:var(--r);padding:30px 34px}
+.where svg{width:64px;height:64px;fill:none;stroke:var(--teal);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.where h3{margin-bottom:6px}
+.where p{color:#3d5a66}
+@media(max-width:600px){.where .box{grid-template-columns:1fr;padding:24px}}
+
+/* shifts */
+.shifts{padding-top:72px}
+.shifts .head{text-align:center;max-width:680px;margin:0 auto 40px}
+.shifts .head p{color:var(--mute)}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.shift{border-radius:30px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 40px rgba(37,86,105,.14)}
+.shift.fam{background:var(--mint)}
+.shift.teen{background:#fff3c8}
+.shift .ph{aspect-ratio:4/3;overflow:hidden;position:relative}
+.shift .ph img{width:100%;height:100%;object-fit:cover}
+.shift.fam .ph img{object-position:50% 78%}
+.shift.teen .ph img{object-position:50% 38%}
+.shift .badge{position:absolute;left:16px;top:16px;background:var(--sun);color:#3a2a00;font-weight:800;font-size:14px;padding:6px 16px;border-radius:99px;transform:rotate(-3deg);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.shift .in{padding:28px 30px 32px;display:flex;flex-direction:column;gap:14px;flex:1}
+.shift .tag{font-weight:700;color:var(--leaf);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.shift h3{font-size:clamp(28px,3.4vw,38px)}
+.shift p{color:#35525e}
+.dates{list-style:none;border-top:2px dashed rgba(52,114,139,.3)}
+.dates li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:2px dashed rgba(52,114,139,.3);font-weight:600}
+.dates li span:first-child{color:var(--teal)}
+.shift .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:820px){.big{grid-template-columns:minmax(0,1fr)}}
+
+/* program */
+.program{background:linear-gradient(#fff,var(--mint) 20%)}
+.program .head{margin-bottom:34px}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pc{background:#fff;border-radius:var(--r);padding:30px 30px 28px;box-shadow:0 8px 28px rgba(37,86,105,.1);border-top:8px solid var(--sun)}
+.pc:nth-child(2){border-color:var(--teal)}.pc:nth-child(3){border-color:var(--leaf)}.pc:nth-child(4){border-color:#6cc6cf}
+.pc h3{margin-bottom:12px}
+.pc p{margin-bottom:12px;color:#35525e}
+.item{background:var(--mint);border-radius:18px;padding:16px 18px;margin:14px 0}
+.item h4{flex-wrap:wrap;font-size:18px;color:var(--teal-d);display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:4px}
+.item h4 em{font-style:normal;font-size:14px;background:var(--sun);color:#3a2a00;padding:2px 12px;border-radius:99px;white-space:nowrap}
+.item p{margin:0;font-size:16px}
+.ticks{list-style:none;margin:10px 0 14px}
+.ticks li{padding-left:34px;position:relative;margin:7px 0}
+.ticks li:before{content:"";position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.8' fill='none' stroke='%233a2a00' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.hl{font-weight:800;color:var(--teal-d);margin-top:6px}
+.wide{grid-column:1/-1}
+@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}.pc{padding:24px 20px}}
+.pay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.pay div{background:var(--mint);border-radius:18px;padding:18px}
+.pay b{display:block;font-family:var(--font-h);font-weight:400;font-size:24px;color:var(--teal);margin-bottom:4px}
+.pay p{font-size:15px;margin:0}
+@media(max-width:900px){.pay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pay{grid-template-columns:minmax(0,1fr)}}
+
+/* bottom */
+.finish{background:var(--teal);color:#fff;text-align:center;overflow:hidden}
+.finish h2{color:#fff}
+.finish p{max-width:640px;margin:0 auto 12px;font-size:19px}
+.finish .two{margin:12px auto 30px;background:rgba(255,255,255,.14);border-radius:20px;padding:18px 24px;max-width:700px;font-size:17px}
+.finish .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.finish .btn.line{border-color:#fff;color:#fff}.finish .btn.line:hover{background:#fff;color:var(--teal)}
+.contacts{background:var(--mint)}
+.contacts .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:26px}
+.contacts .c{background:#fff;border-radius:22px;padding:22px 24px;box-shadow:0 6px 20px rgba(37,86,105,.08)}
+.contacts .c small{display:block;color:var(--mute);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.contacts .c a{font-weight:800;font-size:19px;text-decoration:none;color:var(--teal-d);word-break:break-word}
+.contacts .c a:hover{color:var(--teal)}
+footer{background:#183c4b;color:#a9c4cf;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+footer a{color:#d6e9f0}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .logo-big{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="img/logo.png" alt=""><span>Целый мир</span></a>
+    <ul>
+      <li><a href="#mission">Миссия</a></li>
+      <li><a href="#whom">Для кого</a></li>
+      <li><a href="#summer">Лето 2027</a></li>
+      <li><a href="#shifts">Смены</a></li>
+      <li><a href="#program">Программа</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+    <a class="btn" href="#contacts">Забронировать</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. Первый экран -->
+<section class="hero">
+  <svg class="sun" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#f3b03d" stroke-width="9" stroke-linecap="round" fill="none"><path d="M100 14v26M100 160v26M14 100h26M160 100h26M39 39l18 18M143 143l18 18M161 39l-18 18M57 143l-18 18"/><path d="M62 104c4-30 40-44 66-26 20 14 22 44 4 58-18 14-48 10-60-8-4-6-8-14-10-24z" fill="#f3b03d"/></g></svg>
+  <div class="wrap">
+    <div class="rv">
+      <h1>Мы создали Центр комплексной поддержки семей и адаптации детей с&nbsp;<mark>ментальными нарушениями</mark> «Целый мир»,</h1>
+      <p>чтобы семьи с детьми с особенностями развития могли полноценно отдыхать у моря.</p>
+      <div class="btns">
+        <a class="btn" href="#summer">Лето 2027</a>
+        <a class="btn line" href="#whom">Подойдёт ли нам проект?</a>
+      </div>
+    </div>
+    <img class="logo-big rv" src="img/logo.png" alt="Логотип «Целый мир»">
+  </div>
+  <svg class="waves" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 40c120 30 240 30 360 0s240-30 360 0 240 30 360 0 240-30 360 0v30H0z"/><path fill="#6cc6cf" fill-opacity=".45" d="M0 52c120 20 240 20 360 0s240-20 360 0 240 20 360 0 240-20 360 0v18H0z"/></svg>
+</section>
+
+<!-- 2. Миссия -->
+<section class="mission" id="mission">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Наша миссия</h2>
+      <p class="lead">Объединить потребности особенного ребёнка в развитии и потребности всей семьи в полноценном отдыхе.</p>
+      <p>Мы создаём условия для развития самостоятельности, коммуникации и социализации детей, а также для восстановления физических и эмоциональных сил родителей и профилактики родительского выгорания.</p>
+      <p>Нам важно, чтобы каждый член семьи, независимо от своих особенностей, возраста и интересов, получил от поездки то, в чём нуждается именно он.</p>
+    </div>
+    <div class="collage rv">
+      <svg class="stroke s1" viewBox="0 0 300 90" aria-hidden="true"><path d="M8 62C60 20 120 78 170 40S260 22 292 44" fill="none" stroke="#f3b03d" stroke-width="26" stroke-linecap="round" opacity=".85"/></svg>
+      <svg class="stroke s2" viewBox="0 0 120 120" aria-hidden="true"><g stroke="#f3b03d" stroke-width="7" stroke-linecap="round" fill="none"><path d="M60 8v16M60 96v16M8 60h16M96 60h16M24 24l11 11M85 85l11 11M96 24L85 35M35 85L24 96"/><circle cx="60" cy="60" r="19" fill="#f3b03d"/></g></svg>
+      <svg class="stroke s3" viewBox="0 0 140 40" aria-hidden="true"><path d="M4 22c12-14 24-14 34 0s22 14 34 0 24-14 34 0 20 10 30 0" fill="none" stroke="#6cc6cf" stroke-width="8" stroke-linecap="round"/></svg>
+      <figure class="c1"><img src="img/mission-1.jpg" alt="Две подруги-мамы на берегу моря" loading="lazy"></figure>
+      <figure class="c2"><img src="img/mission-2.jpg" alt="Занятие ребёнка со специалистом" loading="lazy"></figure>
+      <figure class="c3"><img src="img/mission-3.jpg" alt="Семьи вместе на экскурсии" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Для кого -->
+<section class="whom" id="whom">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Для кого наш проект?</h2>
+      <p>Мы организуем отдых для семей, воспитывающих детей <b>от&nbsp;3&nbsp;лет</b> с особенностями развития:</p>
+    </div>
+    <div class="cards">
+      <div class="dcard rv"><div class="ic"><svg viewBox="0 0 56 56"><path d="M28 28c0-4 6-4 6 1s-8 8-12 2-2-16 8-17 18 6 17 17-9 19-20 18"/><circle cx="28" cy="28" r="1.5"/></svg></div><b>РАС</b><span>Расстройства аутистического спектра</span></div>
+      <div class="dcard rv"><div class="ic"><svg viewBox="0 0 56 56"><path d="M30 6L14 31h12l-3 19 18-26H29z"/></svg></div><b>СДВГ</b><span>Синдром дефицита внимания и гиперактивности</span></div>
+      <div class="dcard rv"><div class="ic"><svg viewBox="0 0 56 56"><path d="M20 38c-6-4-9-9-9-15a17 17 0 0134 0c0 6-3 11-9 15v4H20z"/><path d="M21 49h14M24 43v-8M32 43v-8M24 35l4-5 4 5"/></svg></div><b class="long">Интеллектуальные нарушения</b><span>Индивидуальный подход к каждому</span></div>
+      <div class="dcard rv"><div class="ic"><svg viewBox="0 0 56 56"><path d="M28 50V24"/><path d="M28 32c-12 0-16-8-16-16 10 0 16 4 16 16z"/><path d="M28 26c0-8 5-13 16-13 0 9-5 13-16 13z"/></svg></div><b>ЗПР</b><span>Задержка психического развития</span></div>
+      <div class="dcard rv"><div class="ic"><svg viewBox="0 0 56 56"><path d="M8 12h40a3 3 0 013 3v20a3 3 0 01-3 3H26l-10 9v-9H8a3 3 0 01-3-3V15a3 3 0 013-3z"/><path d="M16 22h24M16 29h14"/></svg></div><b>ЗРР</b><span>Задержка речевого развития</span></div>
+      <div class="dcard rv"><div class="ic"><svg viewBox="0 0 56 56"><path d="M28 48C10 36 6 26 8 18a10 10 0 0120-3 10 10 0 0120 3c2 8-2 18-20 30z"/></svg></div><b>Другое</b><span>Другие особенности развития и поведения</span></div>
+    </div>
+    <p class="note rv">Возможность участия каждого ребёнка мы обсуждаем индивидуально.</p>
+    <p class="cta rv"><a class="btn" href="#contacts"><i class="dot"></i>Узнать, подойдёт ли нам проект</a></p>
+  </div>
+</section>
+
+<!-- 4. Лето 2027 -->
+<section class="summer" id="summer">
+  <img class="poster" src="img/sea-poster.jpg" alt="">
+  <video autoplay muted loop playsinline preload="metadata" poster="img/sea-poster.jpg"><source src="img/sea.mp4" type="video/mp4"></video>
+  <div class="wrap">
+    <div class="year">Лето <i>2027</i></div>
+    <div class="sub">14 дней у моря для всей семьи</div>
+    <p class="intro">Этим летом мы вновь встречаем семьи на побережье Чёрного моря в солнечной Абхазии. Вас ждут индивидуально подобранная программа для ребёнка, время для себя, новые знакомства, адаптированные экскурсии и совместные семейные приключения.</p>
+    <div class="facts">
+      <div class="fact"><svg viewBox="0 0 56 56"><path d="M28 51S10 34 10 22a18 18 0 0136 0c0 12-18 29-18 29z"/><circle cx="28" cy="22" r="6"/></svg><div><b>Абхазия</b><span>город Гудаута</span></div></div>
+      <div class="fact"><svg viewBox="0 0 56 56"><rect x="7" y="11" width="42" height="38" rx="6"/><path d="M7 22h42M18 6v10M38 6v10"/><path d="M20 33h16M20 40h9"/></svg><div><b>14 дней</b><span>продолжительность смены</span></div></div>
+      <div class="fact"><svg viewBox="0 0 56 56"><path d="M4 22c8-9 16-9 24 0s16 9 24 0"/><path d="M4 34c8-9 16-9 24 0s16 9 24 0"/><path d="M4 46c8-9 16-9 24 0s16 9 24 0"/></svg><div><b>5 минут</b><span>пешком до моря</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="where">
+  <div class="wrap">
+    <div class="box rv">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 51S10 34 10 22a18 18 0 0136 0c0 12-18 29-18 29z"/><circle cx="28" cy="22" r="6"/></svg>
+      <div>
+        <h3>Где мы отдыхаем? Абхазия, город Гудаута</h3>
+        <p>Наш центр расположен в пяти минутах ходьбы от моря. В пешей доступности находятся отели, гостевые дома и квартиры. Мы поможем подобрать проживание с учётом особенностей вашего ребёнка, пожеланий семьи и бюджета.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Смены -->
+<section class="shifts" id="shifts">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Выберите свою смену</h2>
+      <p>Семейные смены — отдыхаем вместе. Подростковая смена — первый шаг к самостоятельности.</p>
+    </div>
+    <div class="big">
+      <article class="shift fam rv">
+        <div class="ph"><img src="img/family.jpg" alt="Семья отдыхает на траве у подножия гор" loading="lazy"><span class="badge">4 заезда</span></div>
+        <div class="in">
+          <span class="tag">Семейные смены</span>
+          <h3>Отдыхаем вместе</h3>
+          <p>Для семей с детьми от 3 лет. Пока дети занимаются со специалистами, родители отдыхают, восстанавливают силы и участвуют в собственной программе. Вторую половину дня семьи проводят вместе.</p>
+          <ul class="dates">
+            <li><span>1 смена</span><span>28 июня — 11 июля</span></li>
+            <li><span>2 смена</span><span>12 — 25 июля</span></li>
+            <li><span>3 смена</span><span>26 июля — 8 августа</span></li>
+            <li><span>4 смена</span><span>9 — 22 августа</span></li>
+          </ul>
+          <a class="btn" href="#program">Программа и стоимость семейных смен</a>
+        </div>
+      </article>
+      <article class="shift teen rv">
+        <div class="ph"><img src="img/teen.jpg" alt="Подростки на занятии" loading="lazy"><span class="badge">Новинка лета 2027</span></div>
+        <div class="in">
+          <span class="tag">Подростковая смена</span>
+          <h3>Шаг к самостоятельности</h3>
+          <p>Для семей, которые готовы сделать следующий шаг к самостоятельной жизни своего ребёнка. Родители и подростки приезжают на море вместе, но проживают отдельно и встречаются по выходным.</p>
+          <ul class="ticks">
+            <li>Развитие бытовой самостоятельности</li>
+            <li>Освоение социальных и коммуникативных навыков</li>
+            <li>Взаимодействие со сверстниками</li>
+            <li>Опыт проживания отдельно от родителей</li>
+            <li>Постепенная сепарация</li>
+          </ul>
+          <ul class="dates">
+            <li><span>Заезд</span><span><b>14 — 27 июня 2027</b></span></li>
+            <li><span>Продолжительность</span><span>14 дней</span></li>
+          </ul>
+          <p>Подростки получают опыт самостоятельной жизни в сопровождении специалистов, а родители — возможность постепенно передавать ответственность и отпускать контроль.</p>
+          <a class="btn" href="#contacts">Программа и стоимость подростковой смены</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Программа -->
+<section class="program" id="program">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Программа к 4 сменам</h2>
+    </div>
+    <div class="pgrid">
+
+      <div class="pc rv">
+        <h3>Программа для детей</h3>
+        <p>С 9:00 до 14:00 дети находятся на территории нашего центра под присмотром команды специалистов.</p>
+        <p>Ещё до начала смены родители заполняют анкету, благодаря которой мы знакомимся с особенностями ребёнка, его интересами, имеющимися навыками и сложностями. Совместно с родителями определяем индивидуальные задачи на предстоящую смену.</p>
+        <div class="item"><h4>Индивидуальные занятия со специалистом <em>10 занятий</em></h4>
+          <p>В зависимости от потребностей ребёнка подбирается направление работы:</p>
+          <ul class="ticks"><li>Прикладной анализ поведения (АВА)</li><li>Занятия с логопедом</li><li>Занятия с дефектологом</li><li>Занятия с психологом</li></ul></div>
+        <div class="item"><h4>Адаптивная физическая культура (АФК) <em>10 занятий</em></h4>
+          <p>Занятия проходят индивидуально или в мини-группах с учётом возможностей детей. Работа направлена на развитие крупной моторики, координации движений, равновесия, укрепление мышц и формирование правильной осанки.</p></div>
+        <div class="item"><h4>Лечебный массаж <em>8 сеансов</em></h4>
+          <p>Индивидуальные сеансы детского массажа с учётом особенностей ребёнка, показаний и противопоказаний.</p></div>
+        <div class="item"><h4>Группа под присмотром воспитателя <em>25 часов</em></h4>
+          <p>В свободное от занятий время дети находятся в группе, где играют, общаются, отдыхают и учатся взаимодействовать друг с другом. Это возможность осваивать навыки самостоятельности и социализации в естественных бытовых ситуациях.</p></div>
+        <div class="item"><h4>Обратная связь для родителей</h4>
+          <p>На протяжении всей смены у родителей есть возможность ежедневно обсуждать со специалистами динамику развития ребёнка, возникающие трудности и достижения. По окончании смены каждая семья получает письменные рекомендации для дальнейшей работы дома.</p></div>
+      </div>
+
+      <div class="pc rv">
+        <h3>Программа для родителей</h3>
+        <p>Каждый день занятий с 9:00 до 14:00 у вас появляется <b>пять часов свободного времени</b>.</p>
+        <p>Можно спокойно позавтракать, сходить на море, выспаться, почитать книгу, провести время вдвоём или уделить внимание другим детям.</p>
+        <p>А для тех, кому хочется посвятить время своему внутреннему состоянию, мы подготовили отдельную программу.</p>
+        <div class="item"><h4>Групповая арт-терапия <em>6 занятий</em></h4>
+          <p>Возможность переключить внимание на себя, исследовать собственные желания, чувства и переживания через творчество. Для участия совершенно не обязательно уметь рисовать.</p>
+          <p style="margin-top:10px">Возможность познакомиться с другими родителями, поделиться своим опытом, обсудить волнующие вопросы и провести время в компании людей, которым многое знакомо без объяснений.</p></div>
+        <p class="hl">Участие в родительской программе добровольное. В конце концов, вы приехали в отпуск!</p>
+
+        <h3 style="margin-top:30px">Программа для братьев и сестёр</h3>
+        <p style="margin-top:10px">Мы знаем, как много родительского внимания иногда требуется ребёнку с особенностями развития. Поэтому позаботились и о других детях в семье.</p>
+        <div class="item"><h4>Игровая и творческая мастерская <em>6 занятий</em></h4>
+          <p>Пространство для творчества, самовыражения, общения, совместных игр и новых знакомств. Братья и сёстры также могут участвовать в групповых арт-терапевтических мероприятиях, предусмотренных программой.</p></div>
+      </div>
+
+      <div class="pc rv">
+        <h3>Отдых всей семьёй</h3>
+        <div class="item"><h4>Адаптированные экскурсии</h4>
+          <p>По субботам мы организуем экскурсии по живописным местам Абхазии с учётом особенностей и возможностей наших детей. Маршруты и даты поездок обсуждаем вместе с участниками смены уже на месте. Каждая семья самостоятельно выбирает, какие экскурсии посетить.</p></div>
+        <h3 style="font-size:22px;margin-top:20px">Совместный досуг</h3>
+        <ul class="ticks"><li>Вечерние выходы к морю</li><li>Совместные прогулки</li><li>Семейные мероприятия</li><li>Знакомства и общение</li><li>Отдых в компании других семей</li></ul>
+        <p class="hl">Здесь можно быть собой, не объясняя окружающим особенности поведения своего ребёнка.</p>
+      </div>
+
+      <div class="pc rv">
+        <h3>Мы рядом ещё до вашего приезда</h3>
+        <p>Подготовка к отдыху начинается задолго до встречи на море. Мы поможем вам:</p>
+        <ul class="ticks"><li>Подобрать жильё с учётом бюджета и особенностей ребёнка</li><li>Спланировать дорогу до места отдыха</li><li>Подготовить ребёнка к предстоящей поездке</li><li>Решить организационные вопросы</li></ul>
+        <p class="hl">На протяжении всего отпуска вы остаётесь на связи с организатором проекта.</p>
+      </div>
+
+      <div class="pc wide rv">
+        <h3>Что оплачивается отдельно?</h3>
+        <div class="pay">
+          <div><b>Дорога</b><p>Проезд до места отдыха и обратно удобным для вашей семьи способом.</p></div>
+          <div><b>Проживание</b><p>Мы помогаем подобрать жильё с учётом ваших пожеланий, бюджета и особенностей ребёнка.</p></div>
+          <div><b>Питание</b><p>Каждая семья самостоятельно выбирает удобный формат питания с учётом предпочтений и пищевых особенностей детей. Мы организуем обеды с доставкой в центр занятий.</p></div>
+          <div><b>Экскурсии</b><p>Маршруты согласовываются с участниками смены на месте. Участие по желанию. Ориентировочная стоимость одной экскурсии — 1&nbsp;000–1&nbsp;500&nbsp;₽ с человека.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Финал -->
+<section class="finish">
+  <div class="wrap rv">
+    <h2>Ждём вашу семью этим летом</h2>
+    <p class="two">Если в вашей семье двое детей с особенностями развития, которым необходима программа занятий со специалистами, стоимость участия рассчитывается индивидуально.</p>
+    <div class="btns">
+      <a class="btn" href="https://t.me/mary_poltora" target="_blank" rel="noopener">Забронировать путёвку со скидкой</a>
+      <a class="btn line" href="https://t.me/mary_poltora" target="_blank" rel="noopener">Рассчитать бюджет поездки для моей семьи</a>
+    </div>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="wrap">
+    <h2 class="rv">Контакты</h2>
+    <p class="rv">Ответим на любые вопросы и поможем понять, подойдёт ли вам проект.</p>
+    <div class="grid">
+      <div class="c rv"><small>Телефон</small><a href="tel:+79681805803">+7 (968) 180-58-03</a></div>
+      <div class="c rv"><small>Почта</small><a href="mailto:mary.poltora@mail.ru">mary.poltora@mail.ru</a></div>
+      <div class="c rv"><small>Telegram</small><a href="https://t.me/mary_poltora" target="_blank" rel="noopener">@mary_poltora</a></div>
+      <div class="c rv"><small>ВКонтакте</small><a href="https://vk.ru/anocelii_mir" target="_blank" rel="noopener">vk.ru/anocelii_mir</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 АНО «Целый мир»</span>
+    <a href="https://xn--e1agchgz0b4b.xn--p1ai/" target="_blank" rel="noopener">Основной сайт организации</a>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const v=document.querySelector('.summer video');
+if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+</script>
+</body>
+</html>

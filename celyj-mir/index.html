@@ -33,15 +33,18 @@ h3{font-size:clamp(22px,3vw,28px);color:var(--teal)}
 .btn.line:hover{background:var(--teal);color:#fff}
 .dot{width:18px;height:18px;border-radius:50%;background:var(--sun);flex:none;box-shadow:inset -3px -3px 0 rgba(0,0,0,.08)}
 
+.btn .dot{background:#fff;box-shadow:none}
+
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e3efe8}
 .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-h);font-size:26px;color:var(--teal)}
 .brand img{width:44px;height:44px}
-.nav ul{display:flex;gap:24px;list-style:none;font-size:15px;font-weight:600}
+.nav ul{display:flex;gap:18px;list-style:none;font-size:15px;font-weight:600}
 .nav ul a{text-decoration:none;color:var(--mute)}.nav ul a:hover{color:var(--teal)}
 .nav .btn{padding:10px 22px;font-size:15px}
-@media(max-width:860px){.nav ul{display:none}}
+.brand,.nav ul a{white-space:nowrap}
+@media(max-width:1120px){.nav ul{display:none}}
 @media(max-width:420px){.brand span{display:none}}
 
 /* hero */
@@ -163,19 +166,34 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 @media(max-width:900px){.pay{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.pay{grid-template-columns:minmax(0,1fr)}}
 
+/* teen */
+.teenp{background:var(--sun-l)}
+.teenp .head,.price .head{text-align:center;max-width:720px;margin:0 auto 36px}
+.teenp .head p{font-family:var(--font-h);font-size:26px;color:var(--leaf)}
+.teenp .tag{display:inline-block;background:var(--sun);color:#3a2a00;font-weight:800;font-size:14px;padding:4px 16px;border-radius:99px;margin-bottom:12px}
+.goals,.safety{background:#fff;border-radius:var(--r);padding:30px;margin-bottom:24px;box-shadow:0 8px 28px rgba(37,86,105,.1)}
+.goals h3,.safety h3{margin-bottom:12px}
+.goals p,.safety p{margin-bottom:12px;color:#35525e}
+.goals .lead{font-family:var(--font-h);font-size:clamp(22px,3vw,30px);line-height:1.3;color:var(--teal)}
+.ask{text-align:center;max-width:760px;margin:36px auto}
+.ask p{font-size:19px;margin-bottom:22px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.nums div{background:var(--mint);border-radius:18px;padding:18px;text-align:center}
+.nums b{display:block;font-family:var(--font-h);font-weight:400;font-size:52px;line-height:1.1;color:var(--teal)}
+.nums span{font-size:15px;color:var(--mute);line-height:1.35;display:block}
+@media(max-width:600px){.nums{grid-template-columns:minmax(0,1fr)}.goals,.safety{padding:24px 20px}}
+@media(max-width:420px){.ask .btn{font-size:15px;padding:14px 20px;text-align:left}}
+
 /* bottom */
+.price .head p{color:var(--mute)}
+.price .two{background:var(--mint);border-radius:20px;padding:18px 24px;max-width:760px;margin:0 auto 28px;text-align:center}
 .finish{background:var(--teal);color:#fff;text-align:center;overflow:hidden}
 .finish h2{color:#fff}
-.finish p{max-width:640px;margin:0 auto 12px;font-size:19px}
-.finish .two{margin:12px auto 30px;background:rgba(255,255,255,.14);border-radius:20px;padding:18px 24px;max-width:700px;font-size:17px}
-.finish .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.finish .btn.line{border-color:#fff;color:#fff}.finish .btn.line:hover{background:#fff;color:var(--teal)}
-.contacts{background:var(--mint)}
-.contacts .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:26px}
-.contacts .c{background:#fff;border-radius:22px;padding:22px 24px;box-shadow:0 6px 20px rgba(37,86,105,.08)}
-.contacts .c small{display:block;color:var(--mute);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-.contacts .c a{font-weight:800;font-size:19px;text-decoration:none;color:var(--teal-d);word-break:break-word}
-.contacts .c a:hover{color:var(--teal)}
+.finish p{max-width:640px;margin:0 auto 24px;font-size:19px}
+.finish .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.finish .btn{min-width:180px;justify-content:center}
+.finish .phone a{color:#fff;font-weight:800;white-space:nowrap}
+.finish .copied{font-size:16px;margin:-12px auto 0;min-height:1.6em}
 footer{background:#183c4b;color:#a9c4cf;padding:34px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
 footer a{color:#d6e9f0}
@@ -196,6 +214,8 @@ footer a{color:#d6e9f0}
       <li><a href="#summer">Лето 2027</a></li>
       <li><a href="#shifts">Смены</a></li>
       <li><a href="#program">Программа</a></li>
+      <li><a href="#teen">Подросткам</a></li>
+      <li><a href="#price">Стоимость</a></li>
       <li><a href="#contacts">Контакты</a></li>
     </ul>
     <a class="btn" href="#contacts">Забронировать</a>
@@ -309,7 +329,7 @@ footer a{color:#d6e9f0}
             <li><span>3 смена</span><span>26 июля — 8 августа</span></li>
             <li><span>4 смена</span><span>9 — 22 августа</span></li>
           </ul>
-          <a class="btn" href="#program">Программа и стоимость семейных смен</a>
+          <a class="btn" href="#program">Программа семейных смен</a>
         </div>
       </article>
       <article class="shift teen rv">
@@ -330,7 +350,7 @@ footer a{color:#d6e9f0}
             <li><span>Продолжительность</span><span>14 дней</span></li>
           </ul>
           <p>Подростки получают опыт самостоятельной жизни в сопровождении специалистов, а родители — возможность постепенно передавать ответственность и отпускать контроль.</p>
-          <a class="btn" href="#contacts">Программа и стоимость подростковой смены</a>
+          <a class="btn" href="#teen">Программа подростковой смены</a>
         </div>
       </article>
     </div>
@@ -341,7 +361,8 @@ footer a{color:#d6e9f0}
 <section class="program" id="program">
   <div class="wrap">
     <div class="head rv">
-      <h2>Программа к 4 сменам</h2>
+      <h2>Программа семейных смен</h2>
+      <p>Для всех четырёх летних заездов.</p>
     </div>
     <div class="pgrid">
 
@@ -394,7 +415,89 @@ footer a{color:#d6e9f0}
         <p class="hl">На протяжении всего отпуска вы остаётесь на связи с организатором проекта.</p>
       </div>
 
-      <div class="pc wide rv">
+    </div>
+  </div>
+</section>
+
+<!-- Подростковая смена -->
+<section class="teenp" id="teen">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="tag">14 — 27 июня 2027</span>
+      <h2>Подростковая смена</h2>
+      <p>Первый шаг к самостоятельности</p>
+    </div>
+
+    <div class="goals rv">
+      <h3>Цели и задачи</h3>
+      <p class="lead">Создать условия для постепенной сепарации подростков с особенностями развития от родителей.</p>
+      <p>Помочь подросткам приобрести опыт самостоятельного проживания при поддержке специалистов, развить бытовые и социальные навыки, научиться принимать решения, взаимодействовать со сверстниками и обращаться за помощью.</p>
+      <p>Родителям — научиться справляться с тревогой, постепенно отпускать контроль, замечать реальные возможности своего ребёнка, доверять ему. И конечно максимально отдохнуть!</p>
+    </div>
+
+    <div class="pgrid">
+      <div class="pc rv">
+        <h3>Программа для подростков</h3>
+        <p>Все занятия проходят в групповом формате. Подростки проживают в двух- и трёхместных комнатах и осваивают навыки самостоятельной жизни в повседневных ситуациях.</p>
+        <ul class="ticks">
+          <li>Коммуникативные группы под руководством АВА-специалистов</li>
+          <li>Подвижные и настольные игры</li>
+          <li>Совместное приготовление пищи</li>
+          <li>Уборка и поддержание порядка</li>
+          <li>Дежурства в комнатах и столовой</li>
+          <li>Походы в магазин небольшими группами</li>
+          <li>Прогулки к морю и совместный досуг</li>
+        </ul>
+        <p class="hl">Вместе подростки учатся договариваться, распределять обязанности, принимать решения и заботиться о себе и окружающих.</p>
+      </div>
+      <div class="pc rv">
+        <h3>Программа для родителей</h3>
+        <p>Пока подростки осваивают самостоятельную жизнь, у родителей появляется возможность посвятить время себе, восстановить силы и получить собственный опыт сепарации.</p>
+        <ul class="ticks">
+          <li>Проживание в мини-отеле на первой береговой линии</li>
+          <li>Завтраки в отеле</li>
+          <li>Арт-терапевтические и телесные практики</li>
+          <li>Беседы о важном в особом родительстве</li>
+          <li>Экскурсии, прогулки и спа</li>
+          <li>Свободное время для себя и своих увлечений</li>
+        </ul>
+        <p class="hl">И, конечно, море! С возможностью закрыть глаза, расслабиться и слушать шум волн, без необходимости постоянно следить за ребёнком.</p>
+      </div>
+    </div>
+
+    <div class="ask rv">
+      <p>У каждого подростка свой уровень самостоятельности. Поэтому возможность участия в смене мы обсуждаем индивидуально, учитывая особенности, навыки и потребности вашего ребёнка.</p>
+      <a class="btn" href="#contacts"><i class="dot"></i>Подойдёт ли смена моему подростку?</a>
+    </div>
+
+    <div class="safety rv">
+      <h3>Сопровождение и безопасность</h3>
+      <div class="nums">
+        <div><b>6</b><span>подростков — вся смена</span></div>
+        <div><b>4</b><span>взрослых постоянно рядом</span></div>
+        <div><b>+2</b><span>человека на выездах и при необходимости</span></div>
+      </div>
+      <p>Небольшая группа позволяет учитывать индивидуальные особенности каждого подростка, своевременно оказывать помощь и предоставлять необходимую свободу для развития самостоятельности.</p>
+    </div>
+
+    <div class="pc rv">
+      <h3>Ожидаемые результаты смены</h3>
+      <p>Подростки приобретут опыт самостоятельного проживания без родителей, смогут развить бытовые и коммуникативные навыки, научиться принимать решения и брать на себя посильную ответственность.</p>
+      <p>Родители получат возможность по-новому взглянуть на способности своего ребёнка, определить необходимую степень поддержки и дальнейшие шаги к его самостоятельности.</p>
+      <p class="hl">По окончании смены каждая семья получит индивидуальный письменный отчёт с описанием достижений подростка, возникших трудностей и рекомендациями специалистов по дальнейшему развитию самостоятельности в домашних условиях.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Стоимость и консультация: последний блок -->
+<section class="price" id="price">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Стоимость участия</h2>
+      <p>Зависит от смены и состава семьи — рассчитаем на консультации.</p>
+    </div>
+    <p class="two rv">Если в вашей семье двое детей с особенностями развития, которым необходима программа занятий со специалистами, стоимость участия рассчитывается индивидуально.</p>
+      <div class="pc rv">
         <h3>Что оплачивается отдельно?</h3>
         <div class="pay">
           <div><b>Дорога</b><p>Проезд до места отдыха и обратно удобным для вашей семьи способом.</p></div>
@@ -403,32 +506,20 @@ footer a{color:#d6e9f0}
           <div><b>Экскурсии</b><p>Маршруты согласовываются с участниками смены на месте. Участие по желанию. Ориентировочная стоимость одной экскурсии — 1&nbsp;000–1&nbsp;500&nbsp;₽ с человека.</p></div>
         </div>
       </div>
-    </div>
   </div>
 </section>
 
-<!-- Финал -->
-<section class="finish">
+<section class="finish" id="contacts">
   <div class="wrap rv">
-    <h2>Ждём вашу семью этим летом</h2>
-    <p class="two">Если в вашей семье двое детей с особенностями развития, которым необходима программа занятий со специалистами, стоимость участия рассчитывается индивидуально.</p>
+    <h2>Приглашаю на консультацию</h2>
+    <p>Меня зовут Мария Полторацкая. Обсудим, какая смена подойдёт вашей семье, рассчитаем бюджет поездки и забронируем путёвку со скидкой.</p>
     <div class="btns">
-      <a class="btn" href="https://t.me/mary_poltora" target="_blank" rel="noopener">Забронировать путёвку со скидкой</a>
-      <a class="btn line" href="https://t.me/mary_poltora" target="_blank" rel="noopener">Рассчитать бюджет поездки для моей семьи</a>
+      <a class="btn" href="https://t.me/mary_poltora" target="_blank" rel="noopener">Telegram</a>
+      <button class="btn" type="button" id="max">MAX</button>
+      <a class="btn" href="https://vk.com/mary_poltora" target="_blank" rel="noopener">ВКонтакте</a>
     </div>
-  </div>
-</section>
-
-<section class="contacts" id="contacts">
-  <div class="wrap">
-    <h2 class="rv">Контакты</h2>
-    <p class="rv">Ответим на любые вопросы и поможем понять, подойдёт ли вам проект.</p>
-    <div class="grid">
-      <div class="c rv"><small>Телефон</small><a href="tel:+79681805803">+7 (968) 180-58-03</a></div>
-      <div class="c rv"><small>Почта</small><a href="mailto:mary.poltora@mail.ru">mary.poltora@mail.ru</a></div>
-      <div class="c rv"><small>Telegram</small><a href="https://t.me/mary_poltora" target="_blank" rel="noopener">@mary_poltora</a></div>
-      <div class="c rv"><small>ВКонтакте</small><a href="https://vk.ru/anocelii_mir" target="_blank" rel="noopener">vk.ru/anocelii_mir</a></div>
-    </div>
+    <p class="phone">Телефон и MAX: <a href="tel:+79681805803">+7 (968) 180-58-03</a></p>
+    <p class="copied" id="copied" role="status"></p>
   </div>
 </section>
 </main>
@@ -442,6 +533,11 @@ footer a{color:#d6e9f0}
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.getElementById('max').addEventListener('click',async()=>{
+  const out=document.getElementById('copied');
+  try{await navigator.clipboard.writeText('+79681805803');out.textContent='Номер скопирован. Откройте MAX и напишите нам по нему.'}
+  catch(e){out.textContent='Откройте MAX и напишите по номеру +7 (968) 180-58-03.'}
+});
 const v=document.querySelector('.summer video');
 if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
 </script>

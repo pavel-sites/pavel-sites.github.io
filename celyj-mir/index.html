@@ -198,6 +198,49 @@ footer{background:#183c4b;color:#a9c4cf;padding:34px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
 footer a{color:#d6e9f0}
 
+/* photos and clips */
+.album{margin-top:48px;text-align:center}
+.album h3{margin-bottom:6px}
+.album>p{color:var(--mute);margin-bottom:22px}
+.clips,.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.clips{margin-bottom:14px}
+.clips video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:var(--teal-d)}
+.gal img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+@media(max-width:700px){.clips,.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+/* reviews */
+.reviews{background:var(--mint)}
+.reviews .head{text-align:center;max-width:720px;margin:0 auto 32px}
+.reviews .head .sub{font-family:var(--font-h);font-size:26px;color:var(--leaf);margin-bottom:12px}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none;align-items:stretch}
+.track::-webkit-scrollbar{display:none}
+.rev{flex:0 0 calc(50% - 9px);scroll-snap-align:start;background:#fff;border-radius:var(--r);padding:28px;box-shadow:0 8px 24px rgba(37,86,105,.1);display:flex;flex-direction:column}
+.rev blockquote{max-height:330px;overflow-y:auto;font-size:16px;color:#2f4e5b;padding-right:8px}
+.rev blockquote p{margin-bottom:10px}
+.rev figcaption{margin-top:auto;padding-top:14px;font-weight:800;color:var(--teal-d)}
+.rev img{width:100%;height:260px;object-fit:cover;object-position:50% 70%;border-radius:18px;margin-bottom:14px}
+@media(max-width:760px){.rev{flex-basis:88%;padding:22px}}
+.arrows{display:flex;gap:12px;justify-content:center;margin:18px 0 40px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--teal);background:#fff;color:var(--teal);font-size:22px;cursor:pointer}
+.arrows button:hover{background:var(--teal);color:#fff}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:900px;margin:0 auto 32px}
+.vids video{width:100%;aspect-ratio:9/16;border-radius:18px;background:#000}
+@media(max-width:700px){.vids{grid-template-columns:minmax(0,1fr);max-width:320px}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:32px}
+.trio img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}
+.more{text-align:center}
+
+/* price */
+.tariffs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:28px}
+.tariff{background:#fff;border-radius:var(--r);padding:30px;box-shadow:0 8px 28px rgba(37,86,105,.14);display:flex;flex-direction:column;align-items:flex-start;gap:12px;border-top:8px solid var(--teal)}
+.tariff.teen{border-color:var(--sun)}
+.tariff .sum{font-family:var(--font-h);font-size:clamp(42px,6vw,60px);line-height:1;color:var(--teal);white-space:nowrap}
+.tariff .old{font-size:22px;color:var(--mute);text-decoration:line-through}
+.tariff .sale{background:var(--sun);color:#3a2a00;font-weight:800;font-size:14px;padding:4px 14px;border-radius:99px}
+.tariff .acts{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:12px}
+.tariff .btn{font-size:16px;padding:13px 22px}
+@media(max-width:820px){.tariffs{grid-template-columns:minmax(0,1fr)}.tariff{padding:24px 20px}}
+
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .logo-big{animation:none}html{scroll-behavior:auto}}
@@ -211,10 +254,10 @@ footer a{color:#d6e9f0}
     <ul>
       <li><a href="#mission">Миссия</a></li>
       <li><a href="#whom">Для кого</a></li>
-      <li><a href="#summer">Лето 2027</a></li>
       <li><a href="#shifts">Смены</a></li>
       <li><a href="#program">Программа</a></li>
       <li><a href="#teen">Подросткам</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
       <li><a href="#price">Стоимость</a></li>
       <li><a href="#contacts">Контакты</a></li>
     </ul>
@@ -486,6 +529,58 @@ footer a{color:#d6e9f0}
       <p>Родители получат возможность по-новому взглянуть на способности своего ребёнка, определить необходимую степень поддержки и дальнейшие шаги к его самостоятельности.</p>
       <p class="hl">По окончании смены каждая семья получит индивидуальный письменный отчёт с описанием достижений подростка, возникших трудностей и рекомендациями специалистов по дальнейшему развитию самостоятельности в домашних условиях.</p>
     </div>
+
+    <div class="album rv">
+      <h3>Как проходят наши смены</h3>
+      <p>Фото и видео с летних смен «Целого мира».</p>
+      <div class="clips">
+        <video muted loop playsinline preload="none" poster="video/clip1.jpg" src="video/clip1.mp4" class="clip" aria-label="Упражнение в паре"></video>
+        <video muted loop playsinline preload="none" poster="video/clip2.jpg" src="video/clip2.mp4" class="clip" aria-label="Творческая мастерская"></video>
+        <video muted loop playsinline preload="none" poster="video/clip3.jpg" src="video/clip3.mp4" class="clip" aria-label="Качели у горной реки"></video>
+        <video muted loop playsinline preload="none" poster="video/clip4.jpg" src="video/clip4.mp4" class="clip" aria-label="Прогулка по холмам"></video>
+      </div>
+      <div class="gal">
+        <img src="img/gal/g1.jpg" alt="Ребята за настольной игрой" loading="lazy">
+        <img src="img/gal/g2.jpg" alt="Трое друзей смеются за столом" loading="lazy">
+        <img src="img/gal/g3.jpg" alt="На подвесном мосту в горах" loading="lazy">
+        <img src="img/gal/g4.jpg" alt="Прогулка к водопаду" loading="lazy">
+        <img src="img/gal/g5.jpg" alt="Костёр на берегу моря" loading="lazy">
+        <img src="img/gal/g6.jpg" alt="Упражнения в саду" loading="lazy">
+        <img src="img/gal/g7.jpg" alt="На холме с видом на горы" loading="lazy">
+        <img src="img/gal/g8.jpg" alt="Прыжок в море" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Отзывы -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>«Целый мир» глазами родителей</h2>
+      <p class="sub">Что говорят семьи после поездки</p>
+      <p>За 6 лет существования проекта вместе с нами на море отдохнули более 100 семей.</p>
+      <p>У каждой семьи своя история, свои ожидания, переживания и открытия. О том, каким стал для них отдых в «Целом мире», рассказывают сами родители.</p>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Отзывы родителей">
+      <figure class="rev"><blockquote><p>В Гудауту этот самый прекрасный городок мы приехали впервые. Мы приехали с тяжелым сердцем и множеством сомнений, а уезжаем с надеждой и огромной благодарностью. Здесь работают не просто профессионалы, а люди, которые пропускают боль и успехи наших детей через себя. Спасибо за ваше тепло, терпение и за ту особенную, почти домашнюю атмосферу, которую вы создаете для особенных детей.</p><p>Низкий поклон каждому, кто вложил частичку души в нашу Вьюниченко Аришу. Вы показали, что реабилитация в Абхазии — это про любовь и море, которые лечат вместе. Это как для нас самая лучшая реабилитация, мы под особенным впечатлением, потому что вы лучшая команда, которая умеет работать как с детьми, так и с их родителями 🙏🙏🙏🙏</p><p>Жду встречи в следующем году 🙏🙏🙏🙏 с огромным нетерпением ❤️🥰</p></blockquote><figcaption>Влада Вьюниченко</figcaption></figure>
+      <figure class="rev"><blockquote><p>Я в первую очередь благодарна Марии за то, что она помогла мне поверить в возможность побывать на море с пользой. Вдохновляла и поддерживала на протяжении сборов. Это был первый наш семейный выезд на море ⛵ за 10 лет совместной жизни. Жалею, что младших не взяли.</p><p>Мне очень понравился подход каждого специалиста отдельно к каждому ребёнку 🎨</p><p>Каждый из нас получил большой кайф от проведённых занятий 💪. Мы ехали больше на занятия с Виталиком и Верочкой, но даже получилось раскрыть творческий потенциал моего мужа, о котором я даже и не подозревала.</p><p>Я от ДУШИ благодарна каждому из присутствующих за то, что наши пути пересекались 🤝</p></blockquote><figcaption>Лидия Шпоха</figcaption></figure>
+      <figure class="rev"><blockquote><p>Мы с мужем отдохнули! Не просто свозили детей на море, а именно ОТДОХНУЛИ! Телом и душой. Просто вау.</p><p>Отдельное спасибо Маше за этот невероятный проект. Ты просто не представляешь, насколько это важно и нужно 😍 Собрать таких прекрасных специалистов, всё организовать, чтобы не было перегруза, но при этом каждый получил то, что необходимо, — отдельный талант, я считаю.</p><p>С уверенностью могу сказать, что это один из лучших наших отпусков. И очень надеюсь, что мы встретимся снова следующим летом 🙏 Поехали зарабатывать 😂😊</p><p>Спасибо ещё раз всем огромное, низкий наш поклон ❤️ С любовью, мы.</p></blockquote><figcaption>Мама участников смены</figcaption></figure>
+      <figure class="rev"><blockquote><p>Описать все эмоции нереально! Нужно приехать и понять, насколько это необходимо!</p><p>По приезду домой дочь просится обратно к ребяткам!</p><p>Это стимул вернуться на следующий год, и не на одну смену подряд!</p><p>Маша, ты гений! Придумать такой крутой проект!!</p><p>Мы набрались сил и навыков на нашем особенном пути )) и надеемся, что на год нам их хватит!!!</p></blockquote><figcaption>Из отзывов родителей</figcaption></figure>
+      <figure class="rev"><img src="img/gal/note.jpg" alt="Отзыв о проекте, написанный от руки в тетради на фоне моря" loading="lazy"><blockquote><p>Мыслей много! Эмоций ещё больше! На ближайший год точно хватит!</p><p>Коротко: на следующий год ещё приеду, уже в 3-ий раз.</p></blockquote><figcaption>Энджэ</figcaption></figure>
+    </div>
+    <div class="arrows"><button type="button" data-dir="-1" aria-label="Предыдущий отзыв">←</button><button type="button" data-dir="1" aria-label="Следующий отзыв">→</button></div>
+    <div class="vids">
+      <video controls playsinline preload="none" poster="video/otzyv1.jpg" src="video/otzyv1.mp4" class="review" aria-label="Видеоотзыв 1"></video>
+      <video controls playsinline preload="none" poster="video/otzyv2.jpg" src="video/otzyv2.mp4" class="review" aria-label="Видеоотзыв 2"></video>
+      <video controls playsinline preload="none" poster="video/otzyv3.jpg" src="video/otzyv3.mp4" class="review" aria-label="Видеоотзыв 3"></video>
+    </div>
+    <div class="trio">
+      <img src="img/gal/r3.jpg" alt="Семья на озере Рица" loading="lazy">
+      <img src="img/gal/r2.jpg" alt="Дети в дельфинарии Гагры" loading="lazy">
+      <img src="img/gal/r4.jpg" alt="Семья у горного ручья" loading="lazy">
+    </div>
+    <p class="more"><a class="btn teal" href="https://vk.com/topic-191857252_47902032" target="_blank" rel="noopener">Заглянуть в наши отзывы</a></p>
   </div>
 </section>
 
@@ -494,11 +589,26 @@ footer a{color:#d6e9f0}
   <div class="wrap">
     <div class="head rv">
       <h2>Стоимость участия</h2>
-      <p>Зависит от смены и состава семьи — рассчитаем на консультации.</p>
+      <p>Действует удобная система предоплаты.</p>
+    </div>
+    <div class="tariffs">
+      <div class="tariff rv">
+        <h3>Семейная смена</h3>
+        <span class="sale">Новогодняя акция до 31 января</span>
+        <div><span class="old">200&nbsp;000&nbsp;₽</span><div class="sum">190&nbsp;000&nbsp;₽</div></div>
+        <p>14 дней у моря для всей семьи.</p>
+        <div class="acts"><a class="btn" href="#contacts">Рассчитать предоплату</a></div>
+      </div>
+      <div class="tariff teen rv">
+        <h3>Подростковая смена</h3>
+        <div class="sum">267&nbsp;000&nbsp;₽</div>
+        <p>В стоимость входят проживание, питание и программа для 1 подростка и 1 родителя.</p>
+        <div class="acts"><a class="btn" href="#contacts">Забронировать место</a><a class="btn line" href="#contacts">Рассчитать стоимость на мою семью</a></div>
+      </div>
     </div>
     <p class="two rv">Если в вашей семье двое детей с особенностями развития, которым необходима программа занятий со специалистами, стоимость участия рассчитывается индивидуально.</p>
       <div class="pc rv">
-        <h3>Что оплачивается отдельно?</h3>
+        <h3>Что оплачивается отдельно на семейной смене?</h3>
         <div class="pay">
           <div><b>Дорога</b><p>Проезд до места отдыха и обратно удобным для вашей семьи способом.</p></div>
           <div><b>Проживание</b><p>Мы помогаем подобрать жильё с учётом ваших пожеланий, бюджета и особенностей ребёнка.</p></div>
@@ -538,6 +648,13 @@ document.getElementById('max').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText('+79681805803');out.textContent='Номер скопирован. Откройте MAX и напишите нам по нему.'}
   catch(e){out.textContent='Откройте MAX и напишите по номеру +7 (968) 180-58-03.'}
 });
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clips=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting&&!calm?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.3});
+document.querySelectorAll('.clip').forEach(el=>{if(calm)el.controls=true;clips.observe(el)});
+const reviews=document.querySelectorAll('.review');
+reviews.forEach(el=>el.addEventListener('play',()=>reviews.forEach(o=>{if(o!==el)o.pause()})));
+const track=document.getElementById('track');
+document.querySelectorAll('.arrows button').forEach(b=>b.addEventListener('click',()=>track.scrollBy({left:b.dataset.dir*(track.firstElementChild.offsetWidth+18),behavior:calm?'auto':'smooth'})));
 const v=document.querySelector('.summer video');
 if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
 </script>

@@ -204,6 +204,7 @@ footer a{color:#d6e9f0}
 .album>p{color:var(--mute);margin-bottom:22px}
 .clips,.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .clips{margin-bottom:14px}
+.clips.one{grid-template-columns:minmax(0,360px);justify-content:center}
 .clips video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:var(--teal-d)}
 .gal img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
 @media(max-width:700px){.clips,.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
@@ -555,11 +556,8 @@ footer a{color:#d6e9f0}
     <div class="album rv">
       <h3>Как проходят наши смены</h3>
       <p>Фото и видео с летних смен «Целого мира».</p>
-      <div class="clips">
-        <video muted loop playsinline preload="none" poster="video/clip1.jpg" src="video/clip1.mp4" class="clip" aria-label="Упражнение в паре"></video>
-        <video muted loop playsinline preload="none" poster="video/clip2.jpg" src="video/clip2.mp4" class="clip" aria-label="Творческая мастерская"></video>
-        <video muted loop playsinline preload="none" poster="video/clip3.jpg" src="video/clip3.mp4" class="clip" aria-label="Качели у горной реки"></video>
-        <video muted loop playsinline preload="none" poster="video/clip4.jpg" src="video/clip4.mp4" class="clip" aria-label="Прогулка по холмам"></video>
+      <div class="clips one">
+        <video muted loop playsinline controls preload="none" poster="video/smena.jpg" src="video/smena.mp4" class="clip" aria-label="Как проходят наши смены"></video>
       </div>
       <div class="gal">
         <img src="img/gal/g9.jpg" alt="На экскурсии у старинной каменной стены" loading="lazy">

@@ -251,6 +251,7 @@ footer a{color:#d6e9f0}
 
 .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
 .pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+.pics img.wide{grid-column:1/-1;aspect-ratio:4/3}
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .rv.on{opacity:1;transform:none}
@@ -514,7 +515,7 @@ footer a{color:#d6e9f0}
         <h3>Программа для родителей</h3>
         <p>Пока подростки осваивают самостоятельную жизнь, у родителей появляется возможность посвятить время себе, восстановить силы и получить собственный опыт сепарации.</p>
         <ul class="ticks">
-          <li>Проживание в доме в горах</li>
+          <li>Проживание в мини-отеле</li>
           <li>Питание — полупансион</li>
           <li>Арт-терапевтические и телесные практики</li>
           <li>Беседы о важном в особом родительстве</li>
@@ -522,6 +523,10 @@ footer a{color:#d6e9f0}
           <li>Свободное время для себя и своих увлечений</li>
         </ul>
         <p class="hl">И, конечно, возможность закрыть глаза и расслабиться, без необходимости постоянно следить за ребёнком.</p>
+        <div class="pics">
+          <img class="wide" src="img/gal/g10.jpg" style="object-position:50% 40%" alt="Арт-терапевтическое занятие с природными материалами" loading="lazy">
+          <img class="wide" src="img/gal/g11.jpg" alt="Взрослые после грязевых ванн" loading="lazy">
+        </div>
       </div>
     </div>
 

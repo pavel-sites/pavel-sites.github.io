@@ -241,6 +241,14 @@ footer a{color:#d6e9f0}
 .tariff .btn{font-size:16px;padding:13px 22px}
 @media(max-width:820px){.tariffs{grid-template-columns:minmax(0,1fr)}.tariff{padding:24px 20px}}
 
+/* brush-stroke buttons */
+.btn,.btn:hover{background:none;border:0;border-radius:0;box-shadow:none}
+.btn{--c:var(--sun);position:relative;isolation:isolate}
+.btn:before{content:"";position:absolute;inset:-5px -10px;z-index:-1;background:var(--c);-webkit-mask:url(img/brush.svg?v=2) center/100% 100% no-repeat;mask:url(img/brush.svg?v=2) center/100% 100% no-repeat;transition:background .2s}
+.btn.teal{--c:var(--teal)}
+.btn.line{--c:#c5e9ec;border:0}
+.btn.line:hover{--c:var(--teal);color:#fff}
+
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .logo-big{animation:none}html{scroll-behavior:auto}}

@@ -98,7 +98,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 
 /* summer hero */
 .summer{padding:0;color:#fff;min-height:620px;display:flex;align-items:flex-end;overflow:hidden;background:var(--teal-d)}
-.summer video,.summer .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.summer .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px);transform:scale(1.12)}
+.summer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:48px;align-items:center}
+.summer video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+@media(max-width:900px){.summer .wrap{grid-template-columns:minmax(0,1fr)}.summer video{max-width:340px;justify-self:center}}
 .summer:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,50,64,.25) 0%,rgba(20,50,64,.15) 35%,rgba(20,50,64,.78) 100%)}
 .summer .wrap{position:relative;z-index:2;padding-top:90px;padding-bottom:70px;width:100%}
 .summer .year{font-family:var(--font-h);font-size:clamp(56px,13vw,150px);line-height:.95;text-shadow:0 4px 30px rgba(0,0,0,.35)}
@@ -204,7 +207,6 @@ footer a{color:#d6e9f0}
 .album>p{color:var(--mute);margin-bottom:22px}
 .clips,.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .clips{margin-bottom:14px}
-.clips.one{grid-template-columns:minmax(0,360px);justify-content:center}
 .clips video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:var(--teal-d)}
 .gal img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
 @media(max-width:700px){.clips,.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
@@ -339,9 +341,9 @@ footer a{color:#d6e9f0}
 
 <!-- 4. Лето 2027 -->
 <section class="summer" id="summer">
-  <img class="poster" src="img/sea-poster.jpg" alt="">
-  <video autoplay muted loop playsinline preload="metadata" poster="img/sea-poster.jpg"><source src="img/sea.mp4" type="video/mp4"></video>
+  <img class="poster" src="video/top.jpg" alt="">
   <div class="wrap">
+  <div>
     <div class="year">Лето <i>2027</i></div>
     <div class="sub">14 дней у моря для всей семьи</div>
     <p class="intro">Этим летом мы вновь встречаем семьи на побережье Чёрного моря в солнечной Абхазии. Вас ждут индивидуально подобранная программа для ребёнка, время для себя, новые знакомства, адаптированные экскурсии и совместные семейные приключения.</p>
@@ -350,6 +352,8 @@ footer a{color:#d6e9f0}
       <div class="fact"><svg viewBox="0 0 56 56"><rect x="7" y="11" width="42" height="38" rx="6"/><path d="M7 22h42M18 6v10M38 6v10"/><path d="M20 33h16M20 40h9"/></svg><div><b>14 дней</b><span>продолжительность смены</span></div></div>
       <div class="fact"><svg viewBox="0 0 56 56"><path d="M4 22c8-9 16-9 24 0s16 9 24 0"/><path d="M4 34c8-9 16-9 24 0s16 9 24 0"/><path d="M4 46c8-9 16-9 24 0s16 9 24 0"/></svg><div><b>5 минут</b><span>пешком до моря</span></div></div>
     </div>
+  </div>
+  <video autoplay muted loop playsinline controls preload="metadata" poster="video/top.jpg" src="video/top.mp4"></video>
   </div>
 </section>
 
@@ -556,8 +560,11 @@ footer a{color:#d6e9f0}
     <div class="album rv">
       <h3>Как проходят наши смены</h3>
       <p>Фото и видео с летних смен «Целого мира».</p>
-      <div class="clips one">
-        <video muted loop playsinline controls preload="none" poster="video/smena.jpg" src="video/smena.mp4" class="clip" aria-label="Как проходят наши смены"></video>
+      <div class="clips">
+        <video muted loop playsinline preload="none" poster="video/clip1.jpg" src="video/clip1.mp4" class="clip" aria-label="Упражнение в паре"></video>
+        <video muted loop playsinline preload="none" poster="video/clip2.jpg" src="video/clip2.mp4" class="clip" aria-label="Творческая мастерская"></video>
+        <video muted loop playsinline preload="none" poster="video/clip3.jpg" src="video/clip3.mp4" class="clip" aria-label="Качели у горной реки"></video>
+        <video muted loop playsinline preload="none" poster="video/clip4.jpg" src="video/clip4.mp4" class="clip" aria-label="Прогулка по холмам"></video>
       </div>
       <div class="gal">
         <img src="img/gal/g9.jpg" alt="На экскурсии у старинной каменной стены" loading="lazy">
